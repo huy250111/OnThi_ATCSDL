@@ -78,9 +78,8 @@
     /* Layout Shell */
     .app-shell {
       display: grid;
-      grid-template-columns: 290px minmax(0, 1fr);
-      max-width: 1320px;
-      margin: 0 auto;
+      grid-template-columns: clamp(380px, 34vw, 560px) minmax(0, 1fr);
+      width: 100%;
       min-height: 100vh;
     }
 
@@ -92,24 +91,24 @@
       overflow-y: auto;
       background: var(--bg-surface);
       border-right: 1px solid var(--border-hairline);
-      padding: 20px 16px 32px;
+      padding: 24px 22px 48px;
     }
 
     .brand-title {
-      font-size: 1.05rem;
+      font-size: 1.24rem;
       font-weight: 700;
       margin: 0 0 4px;
       color: var(--ink-primary);
     }
     .brand-sub {
-      font-size: 0.85rem;
+      font-size: 0.92rem;
       color: var(--ink-secondary);
-      margin: 0 0 14px;
+      margin: 0 0 16px;
     }
 
     .progress-bar-wrap {
-      margin-bottom: 16px;
-      padding: 10px 12px;
+      margin-bottom: 18px;
+      padding: 12px 14px;
       background: var(--bg-subtle);
       border: 1px solid var(--border-hairline);
       border-radius: 6px;
@@ -117,13 +116,13 @@
     .progress-label {
       display: flex;
       justify-content: space-between;
-      font-size: 0.85rem;
+      font-size: 0.94rem;
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     .progress-track {
       width: 100%;
-      height: 7px;
+      height: 8px;
       background: var(--border-hairline);
       border-radius: 99px;
       overflow: hidden;
@@ -138,14 +137,16 @@
     }
 
     .toc-group {
-      margin-top: 16px;
+      margin-top: 20px;
     }
     .toc-group-title {
-      font-size: 0.82rem;
+      font-size: 0.96rem;
       font-weight: 700;
       color: var(--accent-primary);
-      padding: 4px 6px;
-      border-bottom: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      padding: 8px 12px;
+      border-bottom: 2px solid var(--border-hairline);
+      border-radius: 5px 5px 0 0;
       margin-bottom: 6px;
     }
     .toc-list {
@@ -154,21 +155,27 @@
       padding: 0;
     }
     .toc-link {
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-      padding: 6px 8px;
-      min-height: 36px;
-      font-size: 0.84rem;
-      line-height: 1.35;
+      display: block;
+      padding: 10px 12px;
+      min-height: 44px;
+      font-size: 0.96rem;
+      line-height: 1.48;
       text-decoration: none;
       color: var(--ink-primary);
-      border-radius: 4px;
-      transition: background-color 0.12s ease;
+      border-bottom: 1px solid #EAF0F6;
+      border-left: 3px solid transparent;
+      border-radius: 0 5px 5px 0;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
     }
     .toc-link:hover, .toc-link:focus-visible {
       background: var(--bg-subtle);
-      color: var(--accent-primary);
+      border-left-color: var(--accent-primary);
+      color: var(--ink-primary);
+    }
+    .toc-link.is-active {
+      background: var(--bg-warn);
+      border-left-color: var(--accent-primary);
+      color: var(--ink-primary);
     }
     .toc-link.is-done .toc-code::after {
       content: " ✓";
@@ -176,22 +183,29 @@
       font-weight: 700;
     }
     .toc-code {
-      flex-shrink: 0;
+      display: inline;
       font-weight: 700;
-      font-size: 0.8rem;
-      color: var(--ink-secondary);
+      font-size: 0.94rem;
+      color: var(--accent-primary);
       white-space: nowrap;
     }
+    .toc-sep {
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin-right: 4px;
+    }
     .toc-text {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      display: inline;
+      white-space: normal;
+      overflow-wrap: break-word;
     }
 
     /* Main Column */
     .main-column {
       min-width: 0;
-      padding: 24px 36px 64px;
+      width: 100%;
+      max-width: 1120px;
+      padding: 28px 40px 64px;
     }
 
     .page-header {
@@ -584,7 +598,7 @@
       overflow-y: auto;
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 1024px) {
       .app-shell {
         grid-template-columns: minmax(0, 1fr);
       }
@@ -672,35 +686,35 @@
     <div class="toc-group" data-toc-section="ly-thuyet">
       <div class="toc-group-title">Phần I: Lý thuyết trọng tâm (38 câu - Đủ 100% ĐC 34 câu)</div>
       <ul class="toc-list">
-        <li><a class="toc-link" href="#lt-01" data-toc-id="lt-01"><span class="toc-code">Câu 1</span><span class="toc-text">Tại sao phải bảo vệ CSDL? Nêu các hiểm họa tấn công CSDL.</span></a></li><li><a class="toc-link" href="#lt-02" data-toc-id="lt-02"><span class="toc-code">Câu 2</span><span class="toc-text">Phân biệt các khái niệm: Database, DBMS, SQL, PL/SQL, SQL …</span></a></li><li><a class="toc-link" href="#lt-03" data-toc-id="lt-03"><span class="toc-code">Câu 3</span><span class="toc-text">Nêu khái niệm của Working knowledge và Supplementary knowl…</span></a></li><li><a class="toc-link" href="#lt-04" data-toc-id="lt-04"><span class="toc-code">Câu 4</span><span class="toc-text">Nêu đặc điểm của kiểm soát truy cập MAC và DAC trong cơ sở…</span></a></li><li><a class="toc-link" href="#lt-05" data-toc-id="lt-05"><span class="toc-code">Câu 5</span><span class="toc-text">Trình bày việc gán và thu hồi quyền trong mô hình System-R…</span></a></li><li><a class="toc-link" href="#lt-06" data-toc-id="lt-06"><span class="toc-code">Câu 6</span><span class="toc-text">Cơ sở dữ liệu thống kê là gì? Phân biệt cơ sở dữ liệu thốn…</span></a></li><li><a class="toc-link" href="#lt-07" data-toc-id="lt-07"><span class="toc-code">Câu 7</span><span class="toc-text">Nêu và giải thích một số phương pháp (được tích hợp sẵn tr…</span></a></li><li><a class="toc-link" href="#lt-08" data-toc-id="lt-08"><span class="toc-code">Câu 8</span><span class="toc-text">Có mấy giai đoạn để hoàn tất (commit) một giao dịch? Giả s…</span></a></li><li><a class="toc-link" href="#lt-09" data-toc-id="lt-09"><span class="toc-code">Câu 9</span><span class="toc-text">Hãy mô tả phương pháp kiểm soát dựa vào hạn chế kích cỡ tậ…</span></a></li><li><a class="toc-link" href="#lt-10" data-toc-id="lt-10"><span class="toc-code">Câu 10</span><span class="toc-text">Trình bày sự khác nhau giữa thu hồi quyền đệ quy và thu hồ…</span></a></li><li><a class="toc-link" href="#lt-11" data-toc-id="lt-11"><span class="toc-code">Câu 11</span><span class="toc-text">Mô hình an toàn là gì? Thế nào là hệ thống Multi-level Sec…</span></a></li><li><a class="toc-link" href="#lt-12" data-toc-id="lt-12"><span class="toc-code">Câu 12</span><span class="toc-text">Mô hình Bell-LaPadula và ứng dụng của nó? Mô hình này thườ…</span></a></li><li><a class="toc-link" href="#lt-13" data-toc-id="lt-13"><span class="toc-code">Câu 13</span><span class="toc-text">Khi nói đến mã hóa CSDL, chúng ta cần quan tâm đến những đ…</span></a></li><li><a class="toc-link" href="#lt-14" data-toc-id="lt-14"><span class="toc-code">Câu 14</span><span class="toc-text">Bạn hãy nêu các lợi ích, nguyên tắc và tác động của việc m…</span></a></li><li><a class="toc-link" href="#lt-15" data-toc-id="lt-15"><span class="toc-code">Câu 15</span><span class="toc-text">Trình bày các phương pháp mã hóa CSDL?</span></a></li><li><a class="toc-link" href="#lt-16" data-toc-id="lt-16"><span class="toc-code">Câu 16</span><span class="toc-text">Hãy nêu một số phương pháp có thể áp dụng để bảo mật CSDL …</span></a></li><li><a class="toc-link" href="#lt-17" data-toc-id="lt-17"><span class="toc-code">Câu 17</span><span class="toc-text">Mô hình kiến trúc Integrity Lock, nó được dùng cho DBMS nà…</span></a></li><li><a class="toc-link" href="#lt-18" data-toc-id="lt-18"><span class="toc-code">Câu 18 (AT9)</span><span class="toc-text">Nêu biện pháp bảo vệ bộ nhớ dựa vào thanh ghi cơ sở và tha…</span></a></li><li><a class="toc-link" href="#lt-19" data-toc-id="lt-19"><span class="toc-code">Câu 19 (AT9)</span><span class="toc-text">So sánh phương pháp kiểm soát dựa vào hạn chế và phương ph…</span></a></li><li><a class="toc-link" href="#lt-20" data-toc-id="lt-20"><span class="toc-code">Câu 20 (AT9)</span><span class="toc-text">Phương pháp gây nhiễu dữ liệu và gây nhiễu đầu ra có gì kh…</span></a></li><li><a class="toc-link" href="#lt-21" data-toc-id="lt-21"><span class="toc-code">Câu 21 (ĐC 1)</span><span class="toc-text">Thế nào là mô hình an toàn? Có mấy loại? Cho ví dụ. Sự khá…</span></a></li><li><a class="toc-link" href="#lt-22" data-toc-id="lt-22"><span class="toc-code">Câu 22 (ĐC 3)</span><span class="toc-text">Nêu định nghĩa về ngôn ngữ DDL và ngôn ngữ DML. Cho ví dụ?</span></a></li><li><a class="toc-link" href="#lt-23" data-toc-id="lt-23"><span class="toc-code">Câu 23 (ĐC 9)</span><span class="toc-text">Vẽ sơ đồ mối quan hệ giữa các mô hình RBAC và giải thích?</span></a></li><li><a class="toc-link" href="#lt-24" data-toc-id="lt-24"><span class="toc-code">Câu 24 (ĐC 15)</span><span class="toc-text">Trình bày những lớp người dùng chính của một hệ thống ATCS…</span></a></li><li><a class="toc-link" href="#lt-25" data-toc-id="lt-25"><span class="toc-code">Câu 25 (ĐC 18)</span><span class="toc-text">Nêu ví dụ về đặc quyền hệ thống (system privilege) và đặc …</span></a></li><li><a class="toc-link" href="#lt-26" data-toc-id="lt-26"><span class="toc-code">Câu 26 (ĐC 19)</span><span class="toc-text">Mô tả chính sách DAC; trong DAC ai là người có thẩm quyền …</span></a></li><li><a class="toc-link" href="#lt-27" data-toc-id="lt-27"><span class="toc-code">Câu 27 (ĐC 20)</span><span class="toc-text">Mô tả các mô hình xử lý CSDL (vẽ hình minh họa), lưu ý tro…</span></a></li><li><a class="toc-link" href="#lt-28" data-toc-id="lt-28"><span class="toc-code">Câu 28 (ĐC 21)</span><span class="toc-text">Địa chỉ rào là gì? Nêu cơ chế bảo vệ bộ nhớ dựa vào địa ch…</span></a></li><li><a class="toc-link" href="#lt-29" data-toc-id="lt-29"><span class="toc-code">Câu 29 (ĐC 22)</span><span class="toc-text">Tái định vị là gì? Tái định vị tĩnh và tái định vị động có…</span></a></li><li><a class="toc-link" href="#lt-30" data-toc-id="lt-30"><span class="toc-code">Câu 30 (ĐC 25)</span><span class="toc-text">Thực hiện các thiết kế an toàn và mô tả 5 bước để thiết kế…</span></a></li><li><a class="toc-link" href="#lt-31" data-toc-id="lt-31"><span class="toc-code">Câu 31 (ĐC 26)</span><span class="toc-text">Trình bày các yêu cầu bảo vệ cơ sở dữ liệu (9 yêu cầu tron…</span></a></li><li><a class="toc-link" href="#lt-32" data-toc-id="lt-32"><span class="toc-code">Câu 32 (ĐC 28)</span><span class="toc-text">Nêu đặc điểm cơ bản về Tấn công dựa vào Trình theo dõi (ý …</span></a></li><li><a class="toc-link" href="#lt-33" data-toc-id="lt-33"><span class="toc-code">Câu 33 (ĐC 29)</span><span class="toc-text">Tổng hợp các kỹ thuật chống suy diễn trong CSDL thống kê, …</span></a></li><li><a class="toc-link" href="#lt-34" data-toc-id="lt-34"><span class="toc-code">Câu 34 (ĐC 30)</span><span class="toc-text">Trình bày việc gán và thu hồi quyền trong MAC và DAC.</span></a></li><li><a class="toc-link" href="#lt-35" data-toc-id="lt-35"><span class="toc-code">Câu 35 (ĐC 31)</span><span class="toc-text">Trình bày kỹ thuật tấn công SQL Injection và các biện pháp…</span></a></li><li><a class="toc-link" href="#lt-36" data-toc-id="lt-36"><span class="toc-code">Câu 36 (ĐC 32)</span><span class="toc-text">IDS là gì? So sánh hệ thống HIDS (máy trạm) và NIDS (mạng)…</span></a></li><li><a class="toc-link" href="#lt-37" data-toc-id="lt-37"><span class="toc-code">Câu 37 (ĐC 33)</span><span class="toc-text">Trình bày 2 mô hình phát hiện xâm nhập trong IDS. Nêu ưu -…</span></a></li><li><a class="toc-link" href="#lt-38" data-toc-id="lt-38"><span class="toc-code">Câu 38 (ĐC 34)</span><span class="toc-text">Tìm hiểu 2 cơ chế phân trang, phân đoạn và so sánh (vẽ hìn…</span></a></li>
+        <li><a class="toc-link" href="#lt-01" data-toc-id="lt-01"><span class="toc-code">Câu 1</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Tại sao phải bảo vệ CSDL? Nêu các hiểm họa tấn công CSDL.</span></a></li><li><a class="toc-link" href="#lt-02" data-toc-id="lt-02"><span class="toc-code">Câu 2</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Phân biệt các khái niệm: Database, DBMS, SQL, PL/SQL, SQL Server, MySQL.</span></a></li><li><a class="toc-link" href="#lt-03" data-toc-id="lt-03"><span class="toc-code">Câu 3</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Nêu khái niệm của Working knowledge và Supplementary knowledge (và ý nghĩa của 2 khái niệm này trong SDB).</span></a></li><li><a class="toc-link" href="#lt-04" data-toc-id="lt-04"><span class="toc-code">Câu 4</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Nêu đặc điểm của kiểm soát truy cập MAC và DAC trong cơ sở dữ liệu và sự khác nhau giữa chúng; cho ví dụ một số hệ quản trị CSDL sử dụng các kiểm soát truy cập này.</span></a></li><li><a class="toc-link" href="#lt-05" data-toc-id="lt-05"><span class="toc-code">Câu 5</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Trình bày việc gán và thu hồi quyền trong mô hình System-R, viết cú pháp lệnh cấp quyền và thu hồi quyền.</span></a></li><li><a class="toc-link" href="#lt-06" data-toc-id="lt-06"><span class="toc-code">Câu 6</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Cơ sở dữ liệu thống kê là gì? Phân biệt cơ sở dữ liệu thống kê với cơ sở dữ liệu quan hệ thông thường?</span></a></li><li><a class="toc-link" href="#lt-07" data-toc-id="lt-07"><span class="toc-code">Câu 7</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Nêu và giải thích một số phương pháp (được tích hợp sẵn trong DBMS) để đảm bảo tính toàn vẹn dữ liệu.</span></a></li><li><a class="toc-link" href="#lt-08" data-toc-id="lt-08"><span class="toc-code">Câu 8</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Có mấy giai đoạn để hoàn tất (commit) một giao dịch? Giả sử có một giao dịch { accountA := accountA − 500; accountB := accountB + 500 }. Mô tả ngắn gọn quá trình thực hiện giao dịch này trong các DBMS.</span></a></li><li><a class="toc-link" href="#lt-09" data-toc-id="lt-09"><span class="toc-code">Câu 9</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Hãy mô tả phương pháp kiểm soát dựa vào hạn chế kích cỡ tập truy vấn của một cơ sở dữ liệu thống kê, cho ví dụ.</span></a></li><li><a class="toc-link" href="#lt-10" data-toc-id="lt-10"><span class="toc-code">Câu 10</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Trình bày sự khác nhau giữa thu hồi quyền đệ quy và thu hồi quyền không đệ quy? Cho ví dụ.</span></a></li><li><a class="toc-link" href="#lt-11" data-toc-id="lt-11"><span class="toc-code">Câu 11</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Mô hình an toàn là gì? Thế nào là hệ thống Multi-level Security? Hai chính sách MAC và DAC có dùng cho hệ thống Multi-level không?</span></a></li><li><a class="toc-link" href="#lt-12" data-toc-id="lt-12"><span class="toc-code">Câu 12</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Mô hình Bell-LaPadula và ứng dụng của nó? Mô hình này thường được áp dụng cho những loại CSDL nào?</span></a></li><li><a class="toc-link" href="#lt-13" data-toc-id="lt-13"><span class="toc-code">Câu 13</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Khi nói đến mã hóa CSDL, chúng ta cần quan tâm đến những điều gì?</span></a></li><li><a class="toc-link" href="#lt-14" data-toc-id="lt-14"><span class="toc-code">Câu 14</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Bạn hãy nêu các lợi ích, nguyên tắc và tác động của việc mã hóa dữ liệu đối với một tổ chức, doanh nghiệp?</span></a></li><li><a class="toc-link" href="#lt-15" data-toc-id="lt-15"><span class="toc-code">Câu 15</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Trình bày các phương pháp mã hóa CSDL?</span></a></li><li><a class="toc-link" href="#lt-16" data-toc-id="lt-16"><span class="toc-code">Câu 16</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Hãy nêu một số phương pháp có thể áp dụng để bảo mật CSDL trong hệ quản trị Oracle.</span></a></li><li><a class="toc-link" href="#lt-17" data-toc-id="lt-17"><span class="toc-code">Câu 17</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Mô hình kiến trúc Integrity Lock, nó được dùng cho DBMS nào? Tại sao gọi kiến trúc này là khóa toàn vẹn?</span></a></li><li><a class="toc-link" href="#lt-18" data-toc-id="lt-18"><span class="toc-code">Câu 18 (AT9)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Nêu biện pháp bảo vệ bộ nhớ dựa vào thanh ghi cơ sở và thanh ghi giới hạn, nêu ưu và nhược điểm?</span></a></li><li><a class="toc-link" href="#lt-19" data-toc-id="lt-19"><span class="toc-code">Câu 19 (AT9)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">So sánh phương pháp kiểm soát dựa vào hạn chế và phương pháp dựa vào gây nhiễu trong CSDL thống kê.</span></a></li><li><a class="toc-link" href="#lt-20" data-toc-id="lt-20"><span class="toc-code">Câu 20 (AT9)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Phương pháp gây nhiễu dữ liệu và gây nhiễu đầu ra có gì khác nhau (vẽ hình)?</span></a></li><li><a class="toc-link" href="#lt-21" data-toc-id="lt-21"><span class="toc-code">Câu 21 (ĐC 1)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Thế nào là mô hình an toàn? Có mấy loại? Cho ví dụ. Sự khác nhau giữa mô hình an toàn và chính sách an toàn?</span></a></li><li><a class="toc-link" href="#lt-22" data-toc-id="lt-22"><span class="toc-code">Câu 22 (ĐC 3)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Nêu định nghĩa về ngôn ngữ DDL và ngôn ngữ DML. Cho ví dụ?</span></a></li><li><a class="toc-link" href="#lt-23" data-toc-id="lt-23"><span class="toc-code">Câu 23 (ĐC 9)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Vẽ sơ đồ mối quan hệ giữa các mô hình RBAC và giải thích?</span></a></li><li><a class="toc-link" href="#lt-24" data-toc-id="lt-24"><span class="toc-code">Câu 24 (ĐC 15)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Trình bày những lớp người dùng chính của một hệ thống ATCSDL và vai trò của họ?</span></a></li><li><a class="toc-link" href="#lt-25" data-toc-id="lt-25"><span class="toc-code">Câu 25 (ĐC 18)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Nêu ví dụ về đặc quyền hệ thống (system privilege) và đặc quyền đối tượng (object privilege). Viết câu lệnh SQL cho các ví dụ đó. Nêu sự khác nhau giữa ADMIN OPTION và GRANT OPTION kèm ví dụ SQL.</span></a></li><li><a class="toc-link" href="#lt-26" data-toc-id="lt-26"><span class="toc-code">Câu 26 (ĐC 19)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Mô tả chính sách DAC; trong DAC ai là người có thẩm quyền cao nhất để trao quyền trên một đối tượng CSDL?</span></a></li><li><a class="toc-link" href="#lt-27" data-toc-id="lt-27"><span class="toc-code">Câu 27 (ĐC 20)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Mô tả các mô hình xử lý CSDL (vẽ hình minh họa), lưu ý trong từng mô hình dữ liệu nằm ở đâu?</span></a></li><li><a class="toc-link" href="#lt-28" data-toc-id="lt-28"><span class="toc-code">Câu 28 (ĐC 21)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Địa chỉ rào là gì? Nêu cơ chế bảo vệ bộ nhớ dựa vào địa chỉ rào / thanh ghi rào (vẽ hình), ưu và nhược điểm.</span></a></li><li><a class="toc-link" href="#lt-29" data-toc-id="lt-29"><span class="toc-code">Câu 29 (ĐC 22)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Tái định vị là gì? Tái định vị tĩnh và tái định vị động có thể thực hiện trong những thời điểm nào?</span></a></li><li><a class="toc-link" href="#lt-30" data-toc-id="lt-30"><span class="toc-code">Câu 30 (ĐC 25)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Thực hiện các thiết kế an toàn và mô tả 5 bước để thiết kế một cơ sở dữ liệu an toàn.</span></a></li><li><a class="toc-link" href="#lt-31" data-toc-id="lt-31"><span class="toc-code">Câu 31 (ĐC 26)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Trình bày các yêu cầu bảo vệ cơ sở dữ liệu (9 yêu cầu trong Slide Chương 1).</span></a></li><li><a class="toc-link" href="#lt-32" data-toc-id="lt-32"><span class="toc-code">Câu 32 (ĐC 28)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Nêu đặc điểm cơ bản về Tấn công dựa vào Trình theo dõi (ý tưởng 2 kiểu tấn công) và Tấn công dựa vào Hệ tuyến tính, cho ví dụ.</span></a></li><li><a class="toc-link" href="#lt-33" data-toc-id="lt-33"><span class="toc-code">Câu 33 (ĐC 29)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Tổng hợp các kỹ thuật chống suy diễn trong CSDL thống kê, nêu ưu - nhược điểm của từng phương pháp.</span></a></li><li><a class="toc-link" href="#lt-34" data-toc-id="lt-34"><span class="toc-code">Câu 34 (ĐC 30)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Trình bày việc gán và thu hồi quyền trong MAC và DAC.</span></a></li><li><a class="toc-link" href="#lt-35" data-toc-id="lt-35"><span class="toc-code">Câu 35 (ĐC 31)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Trình bày kỹ thuật tấn công SQL Injection và các biện pháp phòng tránh.</span></a></li><li><a class="toc-link" href="#lt-36" data-toc-id="lt-36"><span class="toc-code">Câu 36 (ĐC 32)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">IDS là gì? So sánh hệ thống HIDS (máy trạm) và NIDS (mạng), cho ví dụ.</span></a></li><li><a class="toc-link" href="#lt-37" data-toc-id="lt-37"><span class="toc-code">Câu 37 (ĐC 33)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Trình bày 2 mô hình phát hiện xâm nhập trong IDS. Nêu ưu - nhược điểm từng mô hình và cho ví dụ.</span></a></li><li><a class="toc-link" href="#lt-38" data-toc-id="lt-38"><span class="toc-code">Câu 38 (ĐC 34)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Tìm hiểu 2 cơ chế phân trang, phân đoạn và so sánh (vẽ hình). Thế nào là phân mảnh nội vi, phân mảnh ngoại vi? Cho ví dụ.</span></a></li>
       </ul>
     </div>
 
     <div class="toc-group" data-toc-section="bai-tap">
       <div class="toc-group-title">Phần II: Bài tập tự luận (10 câu)</div>
       <ul class="toc-list">
-        <li><a class="toc-link" href="#bt-01" data-toc-id="bt-01"><span class="toc-code">Câu 1</span><span class="toc-text">Vẽ sơ đồ gán quyền System-R và thực hiện thu hồi quyền đệ …</span></a></li><li><a class="toc-link" href="#bt-02" data-toc-id="bt-02"><span class="toc-code">Câu 2</span><span class="toc-text">Cho bảng NhanVien (Đề 943) và C = (Phong = &#x27;Marketing&#x27;) ∧ …</span></a></li><li><a class="toc-link" href="#bt-03" data-toc-id="bt-03"><span class="toc-code">Câu 3</span><span class="toc-text">Với bảng NhanVien (Đề 943) và k = 2, thực hiện tấn công Tr…</span></a></li><li><a class="toc-link" href="#bt-04" data-toc-id="bt-04"><span class="toc-code">Câu 4</span><span class="toc-text">Vẽ sơ đồ cho dãy câu lệnh gán quyền (Sơ đồ 01) và vẽ lại k…</span></a></li><li><a class="toc-link" href="#bt-05" data-toc-id="bt-05"><span class="toc-code">Câu 5</span><span class="toc-text">Áp dụng với CSDL thống kê NhanVien (N = 5), C = (Phong = &#x27;…</span></a></li><li><a class="toc-link" href="#bt-06" data-toc-id="bt-06"><span class="toc-code">Câu 6</span><span class="toc-text">Vẽ sơ đồ gán quyền (Sơ đồ 02) và vẽ lại, giải thích khi B …</span></a></li><li><a class="toc-link" href="#bt-07" data-toc-id="bt-07"><span class="toc-code">Câu 7</span><span class="toc-text">Bài toán Trường Cao Đẳng Cộng Đồng: a) Vẽ mô hình E-R &amp; vi…</span></a></li><li><a class="toc-link" href="#bt-08" data-toc-id="bt-08"><span class="toc-code">Câu 8</span><span class="toc-text">Vẽ sơ đồ (Sơ đồ 03), sau đó thực hiện 2 bước liên tiếp: (1…</span></a></li><li><a class="toc-link" href="#bt-09" data-toc-id="bt-09"><span class="toc-code">Câu 9</span><span class="toc-text">Cho CSDL thống kê CONGNHAN (N = 6), C = (Phong = &#x27;Lập trìn…</span></a></li><li><a class="toc-link" href="#bt-10" data-toc-id="bt-10"><span class="toc-code">Câu 10</span><span class="toc-text">Đề 25–26 (Mã 831): Phần 1 - Sơ đồ phân quyền &amp; N thu hồi k…</span></a></li>
+        <li><a class="toc-link" href="#bt-01" data-toc-id="bt-01"><span class="toc-code">Câu 1</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Vẽ sơ đồ gán quyền System-R và thực hiện thu hồi quyền đệ quy (E thu hồi S, D của C) kèm giải thích.</span></a></li><li><a class="toc-link" href="#bt-02" data-toc-id="bt-02"><span class="toc-code">Câu 2</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Cho bảng NhanVien (Đề 943) và C = (Phong = &#x27;Marketing&#x27;) ∧ (Tuoi = 42) ∧ (GioiTinh = &#x27;M&#x27;). So với SDB thì C có nhạy cảm không? Giải thích.</span></a></li><li><a class="toc-link" href="#bt-03" data-toc-id="bt-03"><span class="toc-code">Câu 3</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Với bảng NhanVien (Đề 943) và k = 2, thực hiện tấn công Trình theo dõi tính Count(C), Sum(C, Luong) và viết chuỗi câu lệnh SQL mô tả quá trình đó.</span></a></li><li><a class="toc-link" href="#bt-04" data-toc-id="bt-04"><span class="toc-code">Câu 4</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Vẽ sơ đồ cho dãy câu lệnh gán quyền (Sơ đồ 01) và vẽ lại khi E thu hồi quyền đệ quy của C hai quyền Select (S) và Delete (D).</span></a></li><li><a class="toc-link" href="#bt-05" data-toc-id="bt-05"><span class="toc-code">Câu 5</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Áp dụng với CSDL thống kê NhanVien (N = 5), C = (Phong = &#x27;Tổ chức&#x27;) ∧ (Tuoi = 33) ∧ (GioiTinh = &#x27;F&#x27;): tính nhạy cảm, tấn công tính thống kê + SQL, và biện pháp kiểm soát chống tấn công.</span></a></li><li><a class="toc-link" href="#bt-06" data-toc-id="bt-06"><span class="toc-code">Câu 6</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Vẽ sơ đồ gán quyền (Sơ đồ 02) và vẽ lại, giải thích khi B thu hồi quyền không đệ quy của C cả ba quyền Select (S), Update (U), Delete (D).</span></a></li><li><a class="toc-link" href="#bt-07" data-toc-id="bt-07"><span class="toc-code">Câu 7</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Bài toán Trường Cao Đẳng Cộng Đồng: a) Vẽ mô hình E-R &amp; viết lược đồ CSDL; b) Viết SQL tạo 3 bảng SinhVien, Diem, MonHoc; c) Thiết kế an toàn cho CSDL.</span></a></li><li><a class="toc-link" href="#bt-08" data-toc-id="bt-08"><span class="toc-code">Câu 8</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Vẽ sơ đồ (Sơ đồ 03), sau đó thực hiện 2 bước liên tiếp: (1) B thu hồi không đệ quy D, I của F; (2) F thu hồi không đệ quy U của D - hỏi những quyền gì bị mất?</span></a></li><li><a class="toc-link" href="#bt-09" data-toc-id="bt-09"><span class="toc-code">Câu 9</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Cho CSDL thống kê CONGNHAN (N = 6), C = (Phong = &#x27;Lập trình&#x27;) ∧ (ChucVu = &#x27;Giám sát viên&#x27;) ∧ (GioiTinh = &#x27;M&#x27;). Tính nhạy cảm, tấn công Trình theo dõi với k = 2 và viết câu lệnh SQL.</span></a></li><li><a class="toc-link" href="#bt-10" data-toc-id="bt-10"><span class="toc-code">Câu 10</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Đề 25–26 (Mã 831): Phần 1 - Sơ đồ phân quyền &amp; N thu hồi không đệ quy (S, I) của F; Phần 2 - Kiến trúc Khóa toàn vẹn Integrity Lock (gắn tem 4 khóa k0..k3 theo hàng, phân quyền user Minhph nhãn S, mô tả tính toàn vẹn).</span></a></li>
       </ul>
     </div>
 
     <div class="toc-group" data-toc-section="thuc-hanh">
       <div class="toc-group-title">Phần III: Thực hành Oracle</div>
       <ul class="toc-list">
-        <li><a class="toc-link" href="#th-01" data-toc-id="th-01"><span class="toc-code">Bài 1</span><span class="toc-text">Hệ thống Quản lý Thư viện (Oracle SQL Developer) + Mô hình…</span></a></li>
+        <li><a class="toc-link" href="#th-01" data-toc-id="th-01"><span class="toc-code">Bài 1</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Hệ thống Quản lý Thư viện (Oracle SQL Developer) + Mô hình ERD Dịch vụ Khách hàng.</span></a></li>
       </ul>
     </div>
 
     <div class="toc-group" data-toc-section="bo-sung">
       <div class="toc-group-title">Phần IV: Dạng bài tập mở rộng hay gặp (KMA)</div>
       <ul class="toc-list">
-        <li><a class="toc-link" href="#bs-01" data-toc-id="bs-01"><span class="toc-code">Dạng 6</span><span class="toc-text">Kỹ thuật Giấu ô (Cell Suppression): Quy tắc Count, quy tắc…</span></a></li><li><a class="toc-link" href="#bs-02" data-toc-id="bs-02"><span class="toc-code">Dạng 3</span><span class="toc-text">Xây dựng hệ thống Multilevel Security và phân quyền cho 3 …</span></a></li>
+        <li><a class="toc-link" href="#bs-01" data-toc-id="bs-01"><span class="toc-code">Dạng 6</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Kỹ thuật Giấu ô (Cell Suppression): Quy tắc Count, quy tắc Sum “đáp ứng n, trội k%” và bài tập mẫu tìm ô giấu chính + giấu bổ sung.</span></a></li><li><a class="toc-link" href="#bs-02" data-toc-id="bs-02"><span class="toc-code">Dạng 3</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Xây dựng hệ thống Multilevel Security và phân quyền cho 3 lớp user theo mô hình Bell-LaPadula (Bảng SinhVien).</span></a></li>
       </ul>
     </div>
 
     <div class="toc-group" data-toc-section="de-at11">
       <div class="toc-group-title">Phần V: Đề thi AT11_MB - Đề số 01 (27/12/2017)</div>
       <ul class="toc-list">
-        <li><a class="toc-link" href="#at11-01" data-toc-id="at11-01"><span class="toc-code">Câu 1</span><span class="toc-text">a) Các phương pháp tích hợp sẵn trong DBMS đảm bảo tính to…</span></a></li><li><a class="toc-link" href="#at11-02" data-toc-id="at11-02"><span class="toc-code">Câu 2</span><span class="toc-text">a) Vẽ sơ đồ mối quan hệ giữa các mô hình RBAC và giải thíc…</span></a></li><li><a class="toc-link" href="#at11-03" data-toc-id="at11-03"><span class="toc-code">Câu 3</span><span class="toc-text">Bài toán quản lý Công ty (Phòng ban, Nhân viên, Dự án, Phâ…</span></a></li>
+        <li><a class="toc-link" href="#at11-01" data-toc-id="at11-01"><span class="toc-code">Câu 1</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">a) Các phương pháp tích hợp sẵn trong DBMS đảm bảo tính toàn vẹn dữ liệu; b) Số giai đoạn commit giao dịch và mô tả giao dịch { accountA = accountA - X(N); accountB = accountB + X(N) }.</span></a></li><li><a class="toc-link" href="#at11-02" data-toc-id="at11-02"><span class="toc-code">Câu 2</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">a) Vẽ sơ đồ mối quan hệ giữa các mô hình RBAC và giải thích; b) Vẽ sơ đồ dãy câu lệnh gán quyền; c) Vẽ lại sơ đồ và giải thích khi B thu hồi quyền đệ quy (S, I, U) của D và F.</span></a></li><li><a class="toc-link" href="#at11-03" data-toc-id="at11-03"><span class="toc-code">Câu 3</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Bài toán quản lý Công ty (Phòng ban, Nhân viên, Dự án, Phân xưởng, Vật tư): a) Mô hình E-R &amp; lược đồ CSDL; b) SQL tạo 3 bảng Phong, Nhanvien, Duan; c) Thiết kế an toàn cho CSDL.</span></a></li>
       </ul>
     </div>
       </nav>
@@ -719,35 +733,35 @@
     <div class="toc-group" data-toc-section="ly-thuyet">
       <div class="toc-group-title">Phần I: Lý thuyết trọng tâm (38 câu - Đủ 100% ĐC 34 câu)</div>
       <ul class="toc-list">
-        <li><a class="toc-link" href="#lt-01" data-toc-id="lt-01"><span class="toc-code">Câu 1</span><span class="toc-text">Tại sao phải bảo vệ CSDL? Nêu các hiểm họa tấn công CSDL.</span></a></li><li><a class="toc-link" href="#lt-02" data-toc-id="lt-02"><span class="toc-code">Câu 2</span><span class="toc-text">Phân biệt các khái niệm: Database, DBMS, SQL, PL/SQL, SQL …</span></a></li><li><a class="toc-link" href="#lt-03" data-toc-id="lt-03"><span class="toc-code">Câu 3</span><span class="toc-text">Nêu khái niệm của Working knowledge và Supplementary knowl…</span></a></li><li><a class="toc-link" href="#lt-04" data-toc-id="lt-04"><span class="toc-code">Câu 4</span><span class="toc-text">Nêu đặc điểm của kiểm soát truy cập MAC và DAC trong cơ sở…</span></a></li><li><a class="toc-link" href="#lt-05" data-toc-id="lt-05"><span class="toc-code">Câu 5</span><span class="toc-text">Trình bày việc gán và thu hồi quyền trong mô hình System-R…</span></a></li><li><a class="toc-link" href="#lt-06" data-toc-id="lt-06"><span class="toc-code">Câu 6</span><span class="toc-text">Cơ sở dữ liệu thống kê là gì? Phân biệt cơ sở dữ liệu thốn…</span></a></li><li><a class="toc-link" href="#lt-07" data-toc-id="lt-07"><span class="toc-code">Câu 7</span><span class="toc-text">Nêu và giải thích một số phương pháp (được tích hợp sẵn tr…</span></a></li><li><a class="toc-link" href="#lt-08" data-toc-id="lt-08"><span class="toc-code">Câu 8</span><span class="toc-text">Có mấy giai đoạn để hoàn tất (commit) một giao dịch? Giả s…</span></a></li><li><a class="toc-link" href="#lt-09" data-toc-id="lt-09"><span class="toc-code">Câu 9</span><span class="toc-text">Hãy mô tả phương pháp kiểm soát dựa vào hạn chế kích cỡ tậ…</span></a></li><li><a class="toc-link" href="#lt-10" data-toc-id="lt-10"><span class="toc-code">Câu 10</span><span class="toc-text">Trình bày sự khác nhau giữa thu hồi quyền đệ quy và thu hồ…</span></a></li><li><a class="toc-link" href="#lt-11" data-toc-id="lt-11"><span class="toc-code">Câu 11</span><span class="toc-text">Mô hình an toàn là gì? Thế nào là hệ thống Multi-level Sec…</span></a></li><li><a class="toc-link" href="#lt-12" data-toc-id="lt-12"><span class="toc-code">Câu 12</span><span class="toc-text">Mô hình Bell-LaPadula và ứng dụng của nó? Mô hình này thườ…</span></a></li><li><a class="toc-link" href="#lt-13" data-toc-id="lt-13"><span class="toc-code">Câu 13</span><span class="toc-text">Khi nói đến mã hóa CSDL, chúng ta cần quan tâm đến những đ…</span></a></li><li><a class="toc-link" href="#lt-14" data-toc-id="lt-14"><span class="toc-code">Câu 14</span><span class="toc-text">Bạn hãy nêu các lợi ích, nguyên tắc và tác động của việc m…</span></a></li><li><a class="toc-link" href="#lt-15" data-toc-id="lt-15"><span class="toc-code">Câu 15</span><span class="toc-text">Trình bày các phương pháp mã hóa CSDL?</span></a></li><li><a class="toc-link" href="#lt-16" data-toc-id="lt-16"><span class="toc-code">Câu 16</span><span class="toc-text">Hãy nêu một số phương pháp có thể áp dụng để bảo mật CSDL …</span></a></li><li><a class="toc-link" href="#lt-17" data-toc-id="lt-17"><span class="toc-code">Câu 17</span><span class="toc-text">Mô hình kiến trúc Integrity Lock, nó được dùng cho DBMS nà…</span></a></li><li><a class="toc-link" href="#lt-18" data-toc-id="lt-18"><span class="toc-code">Câu 18 (AT9)</span><span class="toc-text">Nêu biện pháp bảo vệ bộ nhớ dựa vào thanh ghi cơ sở và tha…</span></a></li><li><a class="toc-link" href="#lt-19" data-toc-id="lt-19"><span class="toc-code">Câu 19 (AT9)</span><span class="toc-text">So sánh phương pháp kiểm soát dựa vào hạn chế và phương ph…</span></a></li><li><a class="toc-link" href="#lt-20" data-toc-id="lt-20"><span class="toc-code">Câu 20 (AT9)</span><span class="toc-text">Phương pháp gây nhiễu dữ liệu và gây nhiễu đầu ra có gì kh…</span></a></li><li><a class="toc-link" href="#lt-21" data-toc-id="lt-21"><span class="toc-code">Câu 21 (ĐC 1)</span><span class="toc-text">Thế nào là mô hình an toàn? Có mấy loại? Cho ví dụ. Sự khá…</span></a></li><li><a class="toc-link" href="#lt-22" data-toc-id="lt-22"><span class="toc-code">Câu 22 (ĐC 3)</span><span class="toc-text">Nêu định nghĩa về ngôn ngữ DDL và ngôn ngữ DML. Cho ví dụ?</span></a></li><li><a class="toc-link" href="#lt-23" data-toc-id="lt-23"><span class="toc-code">Câu 23 (ĐC 9)</span><span class="toc-text">Vẽ sơ đồ mối quan hệ giữa các mô hình RBAC và giải thích?</span></a></li><li><a class="toc-link" href="#lt-24" data-toc-id="lt-24"><span class="toc-code">Câu 24 (ĐC 15)</span><span class="toc-text">Trình bày những lớp người dùng chính của một hệ thống ATCS…</span></a></li><li><a class="toc-link" href="#lt-25" data-toc-id="lt-25"><span class="toc-code">Câu 25 (ĐC 18)</span><span class="toc-text">Nêu ví dụ về đặc quyền hệ thống (system privilege) và đặc …</span></a></li><li><a class="toc-link" href="#lt-26" data-toc-id="lt-26"><span class="toc-code">Câu 26 (ĐC 19)</span><span class="toc-text">Mô tả chính sách DAC; trong DAC ai là người có thẩm quyền …</span></a></li><li><a class="toc-link" href="#lt-27" data-toc-id="lt-27"><span class="toc-code">Câu 27 (ĐC 20)</span><span class="toc-text">Mô tả các mô hình xử lý CSDL (vẽ hình minh họa), lưu ý tro…</span></a></li><li><a class="toc-link" href="#lt-28" data-toc-id="lt-28"><span class="toc-code">Câu 28 (ĐC 21)</span><span class="toc-text">Địa chỉ rào là gì? Nêu cơ chế bảo vệ bộ nhớ dựa vào địa ch…</span></a></li><li><a class="toc-link" href="#lt-29" data-toc-id="lt-29"><span class="toc-code">Câu 29 (ĐC 22)</span><span class="toc-text">Tái định vị là gì? Tái định vị tĩnh và tái định vị động có…</span></a></li><li><a class="toc-link" href="#lt-30" data-toc-id="lt-30"><span class="toc-code">Câu 30 (ĐC 25)</span><span class="toc-text">Thực hiện các thiết kế an toàn và mô tả 5 bước để thiết kế…</span></a></li><li><a class="toc-link" href="#lt-31" data-toc-id="lt-31"><span class="toc-code">Câu 31 (ĐC 26)</span><span class="toc-text">Trình bày các yêu cầu bảo vệ cơ sở dữ liệu (9 yêu cầu tron…</span></a></li><li><a class="toc-link" href="#lt-32" data-toc-id="lt-32"><span class="toc-code">Câu 32 (ĐC 28)</span><span class="toc-text">Nêu đặc điểm cơ bản về Tấn công dựa vào Trình theo dõi (ý …</span></a></li><li><a class="toc-link" href="#lt-33" data-toc-id="lt-33"><span class="toc-code">Câu 33 (ĐC 29)</span><span class="toc-text">Tổng hợp các kỹ thuật chống suy diễn trong CSDL thống kê, …</span></a></li><li><a class="toc-link" href="#lt-34" data-toc-id="lt-34"><span class="toc-code">Câu 34 (ĐC 30)</span><span class="toc-text">Trình bày việc gán và thu hồi quyền trong MAC và DAC.</span></a></li><li><a class="toc-link" href="#lt-35" data-toc-id="lt-35"><span class="toc-code">Câu 35 (ĐC 31)</span><span class="toc-text">Trình bày kỹ thuật tấn công SQL Injection và các biện pháp…</span></a></li><li><a class="toc-link" href="#lt-36" data-toc-id="lt-36"><span class="toc-code">Câu 36 (ĐC 32)</span><span class="toc-text">IDS là gì? So sánh hệ thống HIDS (máy trạm) và NIDS (mạng)…</span></a></li><li><a class="toc-link" href="#lt-37" data-toc-id="lt-37"><span class="toc-code">Câu 37 (ĐC 33)</span><span class="toc-text">Trình bày 2 mô hình phát hiện xâm nhập trong IDS. Nêu ưu -…</span></a></li><li><a class="toc-link" href="#lt-38" data-toc-id="lt-38"><span class="toc-code">Câu 38 (ĐC 34)</span><span class="toc-text">Tìm hiểu 2 cơ chế phân trang, phân đoạn và so sánh (vẽ hìn…</span></a></li>
+        <li><a class="toc-link" href="#lt-01" data-toc-id="lt-01"><span class="toc-code">Câu 1</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Tại sao phải bảo vệ CSDL? Nêu các hiểm họa tấn công CSDL.</span></a></li><li><a class="toc-link" href="#lt-02" data-toc-id="lt-02"><span class="toc-code">Câu 2</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Phân biệt các khái niệm: Database, DBMS, SQL, PL/SQL, SQL Server, MySQL.</span></a></li><li><a class="toc-link" href="#lt-03" data-toc-id="lt-03"><span class="toc-code">Câu 3</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Nêu khái niệm của Working knowledge và Supplementary knowledge (và ý nghĩa của 2 khái niệm này trong SDB).</span></a></li><li><a class="toc-link" href="#lt-04" data-toc-id="lt-04"><span class="toc-code">Câu 4</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Nêu đặc điểm của kiểm soát truy cập MAC và DAC trong cơ sở dữ liệu và sự khác nhau giữa chúng; cho ví dụ một số hệ quản trị CSDL sử dụng các kiểm soát truy cập này.</span></a></li><li><a class="toc-link" href="#lt-05" data-toc-id="lt-05"><span class="toc-code">Câu 5</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Trình bày việc gán và thu hồi quyền trong mô hình System-R, viết cú pháp lệnh cấp quyền và thu hồi quyền.</span></a></li><li><a class="toc-link" href="#lt-06" data-toc-id="lt-06"><span class="toc-code">Câu 6</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Cơ sở dữ liệu thống kê là gì? Phân biệt cơ sở dữ liệu thống kê với cơ sở dữ liệu quan hệ thông thường?</span></a></li><li><a class="toc-link" href="#lt-07" data-toc-id="lt-07"><span class="toc-code">Câu 7</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Nêu và giải thích một số phương pháp (được tích hợp sẵn trong DBMS) để đảm bảo tính toàn vẹn dữ liệu.</span></a></li><li><a class="toc-link" href="#lt-08" data-toc-id="lt-08"><span class="toc-code">Câu 8</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Có mấy giai đoạn để hoàn tất (commit) một giao dịch? Giả sử có một giao dịch { accountA := accountA − 500; accountB := accountB + 500 }. Mô tả ngắn gọn quá trình thực hiện giao dịch này trong các DBMS.</span></a></li><li><a class="toc-link" href="#lt-09" data-toc-id="lt-09"><span class="toc-code">Câu 9</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Hãy mô tả phương pháp kiểm soát dựa vào hạn chế kích cỡ tập truy vấn của một cơ sở dữ liệu thống kê, cho ví dụ.</span></a></li><li><a class="toc-link" href="#lt-10" data-toc-id="lt-10"><span class="toc-code">Câu 10</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Trình bày sự khác nhau giữa thu hồi quyền đệ quy và thu hồi quyền không đệ quy? Cho ví dụ.</span></a></li><li><a class="toc-link" href="#lt-11" data-toc-id="lt-11"><span class="toc-code">Câu 11</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Mô hình an toàn là gì? Thế nào là hệ thống Multi-level Security? Hai chính sách MAC và DAC có dùng cho hệ thống Multi-level không?</span></a></li><li><a class="toc-link" href="#lt-12" data-toc-id="lt-12"><span class="toc-code">Câu 12</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Mô hình Bell-LaPadula và ứng dụng của nó? Mô hình này thường được áp dụng cho những loại CSDL nào?</span></a></li><li><a class="toc-link" href="#lt-13" data-toc-id="lt-13"><span class="toc-code">Câu 13</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Khi nói đến mã hóa CSDL, chúng ta cần quan tâm đến những điều gì?</span></a></li><li><a class="toc-link" href="#lt-14" data-toc-id="lt-14"><span class="toc-code">Câu 14</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Bạn hãy nêu các lợi ích, nguyên tắc và tác động của việc mã hóa dữ liệu đối với một tổ chức, doanh nghiệp?</span></a></li><li><a class="toc-link" href="#lt-15" data-toc-id="lt-15"><span class="toc-code">Câu 15</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Trình bày các phương pháp mã hóa CSDL?</span></a></li><li><a class="toc-link" href="#lt-16" data-toc-id="lt-16"><span class="toc-code">Câu 16</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Hãy nêu một số phương pháp có thể áp dụng để bảo mật CSDL trong hệ quản trị Oracle.</span></a></li><li><a class="toc-link" href="#lt-17" data-toc-id="lt-17"><span class="toc-code">Câu 17</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Mô hình kiến trúc Integrity Lock, nó được dùng cho DBMS nào? Tại sao gọi kiến trúc này là khóa toàn vẹn?</span></a></li><li><a class="toc-link" href="#lt-18" data-toc-id="lt-18"><span class="toc-code">Câu 18 (AT9)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Nêu biện pháp bảo vệ bộ nhớ dựa vào thanh ghi cơ sở và thanh ghi giới hạn, nêu ưu và nhược điểm?</span></a></li><li><a class="toc-link" href="#lt-19" data-toc-id="lt-19"><span class="toc-code">Câu 19 (AT9)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">So sánh phương pháp kiểm soát dựa vào hạn chế và phương pháp dựa vào gây nhiễu trong CSDL thống kê.</span></a></li><li><a class="toc-link" href="#lt-20" data-toc-id="lt-20"><span class="toc-code">Câu 20 (AT9)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Phương pháp gây nhiễu dữ liệu và gây nhiễu đầu ra có gì khác nhau (vẽ hình)?</span></a></li><li><a class="toc-link" href="#lt-21" data-toc-id="lt-21"><span class="toc-code">Câu 21 (ĐC 1)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Thế nào là mô hình an toàn? Có mấy loại? Cho ví dụ. Sự khác nhau giữa mô hình an toàn và chính sách an toàn?</span></a></li><li><a class="toc-link" href="#lt-22" data-toc-id="lt-22"><span class="toc-code">Câu 22 (ĐC 3)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Nêu định nghĩa về ngôn ngữ DDL và ngôn ngữ DML. Cho ví dụ?</span></a></li><li><a class="toc-link" href="#lt-23" data-toc-id="lt-23"><span class="toc-code">Câu 23 (ĐC 9)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Vẽ sơ đồ mối quan hệ giữa các mô hình RBAC và giải thích?</span></a></li><li><a class="toc-link" href="#lt-24" data-toc-id="lt-24"><span class="toc-code">Câu 24 (ĐC 15)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Trình bày những lớp người dùng chính của một hệ thống ATCSDL và vai trò của họ?</span></a></li><li><a class="toc-link" href="#lt-25" data-toc-id="lt-25"><span class="toc-code">Câu 25 (ĐC 18)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Nêu ví dụ về đặc quyền hệ thống (system privilege) và đặc quyền đối tượng (object privilege). Viết câu lệnh SQL cho các ví dụ đó. Nêu sự khác nhau giữa ADMIN OPTION và GRANT OPTION kèm ví dụ SQL.</span></a></li><li><a class="toc-link" href="#lt-26" data-toc-id="lt-26"><span class="toc-code">Câu 26 (ĐC 19)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Mô tả chính sách DAC; trong DAC ai là người có thẩm quyền cao nhất để trao quyền trên một đối tượng CSDL?</span></a></li><li><a class="toc-link" href="#lt-27" data-toc-id="lt-27"><span class="toc-code">Câu 27 (ĐC 20)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Mô tả các mô hình xử lý CSDL (vẽ hình minh họa), lưu ý trong từng mô hình dữ liệu nằm ở đâu?</span></a></li><li><a class="toc-link" href="#lt-28" data-toc-id="lt-28"><span class="toc-code">Câu 28 (ĐC 21)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Địa chỉ rào là gì? Nêu cơ chế bảo vệ bộ nhớ dựa vào địa chỉ rào / thanh ghi rào (vẽ hình), ưu và nhược điểm.</span></a></li><li><a class="toc-link" href="#lt-29" data-toc-id="lt-29"><span class="toc-code">Câu 29 (ĐC 22)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Tái định vị là gì? Tái định vị tĩnh và tái định vị động có thể thực hiện trong những thời điểm nào?</span></a></li><li><a class="toc-link" href="#lt-30" data-toc-id="lt-30"><span class="toc-code">Câu 30 (ĐC 25)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Thực hiện các thiết kế an toàn và mô tả 5 bước để thiết kế một cơ sở dữ liệu an toàn.</span></a></li><li><a class="toc-link" href="#lt-31" data-toc-id="lt-31"><span class="toc-code">Câu 31 (ĐC 26)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Trình bày các yêu cầu bảo vệ cơ sở dữ liệu (9 yêu cầu trong Slide Chương 1).</span></a></li><li><a class="toc-link" href="#lt-32" data-toc-id="lt-32"><span class="toc-code">Câu 32 (ĐC 28)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Nêu đặc điểm cơ bản về Tấn công dựa vào Trình theo dõi (ý tưởng 2 kiểu tấn công) và Tấn công dựa vào Hệ tuyến tính, cho ví dụ.</span></a></li><li><a class="toc-link" href="#lt-33" data-toc-id="lt-33"><span class="toc-code">Câu 33 (ĐC 29)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Tổng hợp các kỹ thuật chống suy diễn trong CSDL thống kê, nêu ưu - nhược điểm của từng phương pháp.</span></a></li><li><a class="toc-link" href="#lt-34" data-toc-id="lt-34"><span class="toc-code">Câu 34 (ĐC 30)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Trình bày việc gán và thu hồi quyền trong MAC và DAC.</span></a></li><li><a class="toc-link" href="#lt-35" data-toc-id="lt-35"><span class="toc-code">Câu 35 (ĐC 31)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Trình bày kỹ thuật tấn công SQL Injection và các biện pháp phòng tránh.</span></a></li><li><a class="toc-link" href="#lt-36" data-toc-id="lt-36"><span class="toc-code">Câu 36 (ĐC 32)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">IDS là gì? So sánh hệ thống HIDS (máy trạm) và NIDS (mạng), cho ví dụ.</span></a></li><li><a class="toc-link" href="#lt-37" data-toc-id="lt-37"><span class="toc-code">Câu 37 (ĐC 33)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Trình bày 2 mô hình phát hiện xâm nhập trong IDS. Nêu ưu - nhược điểm từng mô hình và cho ví dụ.</span></a></li><li><a class="toc-link" href="#lt-38" data-toc-id="lt-38"><span class="toc-code">Câu 38 (ĐC 34)</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Tìm hiểu 2 cơ chế phân trang, phân đoạn và so sánh (vẽ hình). Thế nào là phân mảnh nội vi, phân mảnh ngoại vi? Cho ví dụ.</span></a></li>
       </ul>
     </div>
 
     <div class="toc-group" data-toc-section="bai-tap">
       <div class="toc-group-title">Phần II: Bài tập tự luận (10 câu)</div>
       <ul class="toc-list">
-        <li><a class="toc-link" href="#bt-01" data-toc-id="bt-01"><span class="toc-code">Câu 1</span><span class="toc-text">Vẽ sơ đồ gán quyền System-R và thực hiện thu hồi quyền đệ …</span></a></li><li><a class="toc-link" href="#bt-02" data-toc-id="bt-02"><span class="toc-code">Câu 2</span><span class="toc-text">Cho bảng NhanVien (Đề 943) và C = (Phong = &#x27;Marketing&#x27;) ∧ …</span></a></li><li><a class="toc-link" href="#bt-03" data-toc-id="bt-03"><span class="toc-code">Câu 3</span><span class="toc-text">Với bảng NhanVien (Đề 943) và k = 2, thực hiện tấn công Tr…</span></a></li><li><a class="toc-link" href="#bt-04" data-toc-id="bt-04"><span class="toc-code">Câu 4</span><span class="toc-text">Vẽ sơ đồ cho dãy câu lệnh gán quyền (Sơ đồ 01) và vẽ lại k…</span></a></li><li><a class="toc-link" href="#bt-05" data-toc-id="bt-05"><span class="toc-code">Câu 5</span><span class="toc-text">Áp dụng với CSDL thống kê NhanVien (N = 5), C = (Phong = &#x27;…</span></a></li><li><a class="toc-link" href="#bt-06" data-toc-id="bt-06"><span class="toc-code">Câu 6</span><span class="toc-text">Vẽ sơ đồ gán quyền (Sơ đồ 02) và vẽ lại, giải thích khi B …</span></a></li><li><a class="toc-link" href="#bt-07" data-toc-id="bt-07"><span class="toc-code">Câu 7</span><span class="toc-text">Bài toán Trường Cao Đẳng Cộng Đồng: a) Vẽ mô hình E-R &amp; vi…</span></a></li><li><a class="toc-link" href="#bt-08" data-toc-id="bt-08"><span class="toc-code">Câu 8</span><span class="toc-text">Vẽ sơ đồ (Sơ đồ 03), sau đó thực hiện 2 bước liên tiếp: (1…</span></a></li><li><a class="toc-link" href="#bt-09" data-toc-id="bt-09"><span class="toc-code">Câu 9</span><span class="toc-text">Cho CSDL thống kê CONGNHAN (N = 6), C = (Phong = &#x27;Lập trìn…</span></a></li><li><a class="toc-link" href="#bt-10" data-toc-id="bt-10"><span class="toc-code">Câu 10</span><span class="toc-text">Đề 25–26 (Mã 831): Phần 1 - Sơ đồ phân quyền &amp; N thu hồi k…</span></a></li>
+        <li><a class="toc-link" href="#bt-01" data-toc-id="bt-01"><span class="toc-code">Câu 1</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Vẽ sơ đồ gán quyền System-R và thực hiện thu hồi quyền đệ quy (E thu hồi S, D của C) kèm giải thích.</span></a></li><li><a class="toc-link" href="#bt-02" data-toc-id="bt-02"><span class="toc-code">Câu 2</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Cho bảng NhanVien (Đề 943) và C = (Phong = &#x27;Marketing&#x27;) ∧ (Tuoi = 42) ∧ (GioiTinh = &#x27;M&#x27;). So với SDB thì C có nhạy cảm không? Giải thích.</span></a></li><li><a class="toc-link" href="#bt-03" data-toc-id="bt-03"><span class="toc-code">Câu 3</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Với bảng NhanVien (Đề 943) và k = 2, thực hiện tấn công Trình theo dõi tính Count(C), Sum(C, Luong) và viết chuỗi câu lệnh SQL mô tả quá trình đó.</span></a></li><li><a class="toc-link" href="#bt-04" data-toc-id="bt-04"><span class="toc-code">Câu 4</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Vẽ sơ đồ cho dãy câu lệnh gán quyền (Sơ đồ 01) và vẽ lại khi E thu hồi quyền đệ quy của C hai quyền Select (S) và Delete (D).</span></a></li><li><a class="toc-link" href="#bt-05" data-toc-id="bt-05"><span class="toc-code">Câu 5</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Áp dụng với CSDL thống kê NhanVien (N = 5), C = (Phong = &#x27;Tổ chức&#x27;) ∧ (Tuoi = 33) ∧ (GioiTinh = &#x27;F&#x27;): tính nhạy cảm, tấn công tính thống kê + SQL, và biện pháp kiểm soát chống tấn công.</span></a></li><li><a class="toc-link" href="#bt-06" data-toc-id="bt-06"><span class="toc-code">Câu 6</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Vẽ sơ đồ gán quyền (Sơ đồ 02) và vẽ lại, giải thích khi B thu hồi quyền không đệ quy của C cả ba quyền Select (S), Update (U), Delete (D).</span></a></li><li><a class="toc-link" href="#bt-07" data-toc-id="bt-07"><span class="toc-code">Câu 7</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Bài toán Trường Cao Đẳng Cộng Đồng: a) Vẽ mô hình E-R &amp; viết lược đồ CSDL; b) Viết SQL tạo 3 bảng SinhVien, Diem, MonHoc; c) Thiết kế an toàn cho CSDL.</span></a></li><li><a class="toc-link" href="#bt-08" data-toc-id="bt-08"><span class="toc-code">Câu 8</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Vẽ sơ đồ (Sơ đồ 03), sau đó thực hiện 2 bước liên tiếp: (1) B thu hồi không đệ quy D, I của F; (2) F thu hồi không đệ quy U của D - hỏi những quyền gì bị mất?</span></a></li><li><a class="toc-link" href="#bt-09" data-toc-id="bt-09"><span class="toc-code">Câu 9</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Cho CSDL thống kê CONGNHAN (N = 6), C = (Phong = &#x27;Lập trình&#x27;) ∧ (ChucVu = &#x27;Giám sát viên&#x27;) ∧ (GioiTinh = &#x27;M&#x27;). Tính nhạy cảm, tấn công Trình theo dõi với k = 2 và viết câu lệnh SQL.</span></a></li><li><a class="toc-link" href="#bt-10" data-toc-id="bt-10"><span class="toc-code">Câu 10</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Đề 25–26 (Mã 831): Phần 1 - Sơ đồ phân quyền &amp; N thu hồi không đệ quy (S, I) của F; Phần 2 - Kiến trúc Khóa toàn vẹn Integrity Lock (gắn tem 4 khóa k0..k3 theo hàng, phân quyền user Minhph nhãn S, mô tả tính toàn vẹn).</span></a></li>
       </ul>
     </div>
 
     <div class="toc-group" data-toc-section="thuc-hanh">
       <div class="toc-group-title">Phần III: Thực hành Oracle</div>
       <ul class="toc-list">
-        <li><a class="toc-link" href="#th-01" data-toc-id="th-01"><span class="toc-code">Bài 1</span><span class="toc-text">Hệ thống Quản lý Thư viện (Oracle SQL Developer) + Mô hình…</span></a></li>
+        <li><a class="toc-link" href="#th-01" data-toc-id="th-01"><span class="toc-code">Bài 1</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Hệ thống Quản lý Thư viện (Oracle SQL Developer) + Mô hình ERD Dịch vụ Khách hàng.</span></a></li>
       </ul>
     </div>
 
     <div class="toc-group" data-toc-section="bo-sung">
       <div class="toc-group-title">Phần IV: Dạng bài tập mở rộng hay gặp (KMA)</div>
       <ul class="toc-list">
-        <li><a class="toc-link" href="#bs-01" data-toc-id="bs-01"><span class="toc-code">Dạng 6</span><span class="toc-text">Kỹ thuật Giấu ô (Cell Suppression): Quy tắc Count, quy tắc…</span></a></li><li><a class="toc-link" href="#bs-02" data-toc-id="bs-02"><span class="toc-code">Dạng 3</span><span class="toc-text">Xây dựng hệ thống Multilevel Security và phân quyền cho 3 …</span></a></li>
+        <li><a class="toc-link" href="#bs-01" data-toc-id="bs-01"><span class="toc-code">Dạng 6</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Kỹ thuật Giấu ô (Cell Suppression): Quy tắc Count, quy tắc Sum “đáp ứng n, trội k%” và bài tập mẫu tìm ô giấu chính + giấu bổ sung.</span></a></li><li><a class="toc-link" href="#bs-02" data-toc-id="bs-02"><span class="toc-code">Dạng 3</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Xây dựng hệ thống Multilevel Security và phân quyền cho 3 lớp user theo mô hình Bell-LaPadula (Bảng SinhVien).</span></a></li>
       </ul>
     </div>
 
     <div class="toc-group" data-toc-section="de-at11">
       <div class="toc-group-title">Phần V: Đề thi AT11_MB - Đề số 01 (27/12/2017)</div>
       <ul class="toc-list">
-        <li><a class="toc-link" href="#at11-01" data-toc-id="at11-01"><span class="toc-code">Câu 1</span><span class="toc-text">a) Các phương pháp tích hợp sẵn trong DBMS đảm bảo tính to…</span></a></li><li><a class="toc-link" href="#at11-02" data-toc-id="at11-02"><span class="toc-code">Câu 2</span><span class="toc-text">a) Vẽ sơ đồ mối quan hệ giữa các mô hình RBAC và giải thíc…</span></a></li><li><a class="toc-link" href="#at11-03" data-toc-id="at11-03"><span class="toc-code">Câu 3</span><span class="toc-text">Bài toán quản lý Công ty (Phòng ban, Nhân viên, Dự án, Phâ…</span></a></li>
+        <li><a class="toc-link" href="#at11-01" data-toc-id="at11-01"><span class="toc-code">Câu 1</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">a) Các phương pháp tích hợp sẵn trong DBMS đảm bảo tính toàn vẹn dữ liệu; b) Số giai đoạn commit giao dịch và mô tả giao dịch { accountA = accountA - X(N); accountB = accountB + X(N) }.</span></a></li><li><a class="toc-link" href="#at11-02" data-toc-id="at11-02"><span class="toc-code">Câu 2</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">a) Vẽ sơ đồ mối quan hệ giữa các mô hình RBAC và giải thích; b) Vẽ sơ đồ dãy câu lệnh gán quyền; c) Vẽ lại sơ đồ và giải thích khi B thu hồi quyền đệ quy (S, I, U) của D và F.</span></a></li><li><a class="toc-link" href="#at11-03" data-toc-id="at11-03"><span class="toc-code">Câu 3</span><span class="toc-sep" aria-hidden="true">:</span> <span class="toc-text">Bài toán quản lý Công ty (Phòng ban, Nhân viên, Dự án, Phân xưởng, Vật tư): a) Mô hình E-R &amp; lược đồ CSDL; b) SQL tạo 3 bảng Phong, Nhanvien, Duan; c) Thiết kế an toàn cho CSDL.</span></a></li>
       </ul>
     </div>
         </div>
@@ -1460,30 +1474,30 @@ COMMIT WORK;</code></pre>
 <svg viewBox="0 0 600 195" width="600" height="195" class="diagram-svg" role="img" aria-label="Sơ đồ ban đầu trước khi B thu hồi quyền của C (nhãn 30)">
 <title>Sơ đồ ban đầu trước khi B thu hồi quyền của C (nhãn 30)</title>
 <defs>
-<marker id="arr_59262_norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-edge)"/></marker>
-<marker id="arr_59262_add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/></marker>
-<marker id="arr_59262_rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/></marker>
+<marker id="arr_28426_norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-edge)"/></marker>
+<marker id="arr_28426_add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/></marker>
+<marker id="arr_28426_rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/></marker>
 </defs>
-<path d="M 76.7 77.2 L 150.5 50.8" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_59262_norm)"/>
+<path d="M 76.7 77.2 L 150.5 50.8" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_28426_norm)"/>
 <rect x="88.2" y="41.0" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="113.6" y="53.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">10 (S)</text>
-<path d="M 76.5 93.1 L 150.7 120.9" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_59262_norm)"/>
+<path d="M 76.5 93.1 L 150.7 120.9" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_28426_norm)"/>
 <rect x="88.2" y="112.0" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="113.6" y="124.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">20 (S)</text>
-<path d="M 196.7 49.5 L 275.4 76.5" fill="none" stroke="var(--svg-muted)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_59262_rev)"/>
+<path d="M 196.7 49.5 L 275.4 76.5" fill="none" stroke="var(--svg-muted)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_28426_rev)"/>
 <path d="M 228.1 55.0 L 244.1 71.0 M 244.1 55.0 L 228.1 71.0" stroke="var(--accent-primary)" stroke-width="2.4"/>
 <rect x="210.7" y="40.0" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="236.1" y="52.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--svg-muted)">30 (S)</text>
-<path d="M 196.6 122.2 L 275.5 93.8" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_59262_norm)"/>
+<path d="M 196.6 122.2 L 275.5 93.8" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_28426_norm)"/>
 <rect x="210.7" y="113.0" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="236.1" y="125.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">50 (S)</text>
-<path d="M 321.7 77.5 L 400.4 50.5" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_59262_norm)"/>
+<path d="M 321.7 77.5 L 400.4 50.5" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_28426_norm)"/>
 <rect x="335.7" y="41.0" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="361.1" y="53.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">40 (S)</text>
-<path d="M 321.6 92.8 L 400.5 121.2" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_59262_norm)"/>
+<path d="M 321.6 92.8 L 400.5 121.2" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_28426_norm)"/>
 <rect x="335.7" y="112.0" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="361.1" y="124.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">60 (S)</text>
-<path d="M 448.0 42.0 L 514.0 42.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_59262_norm)"/>
+<path d="M 448.0 42.0 L 514.0 42.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_28426_norm)"/>
 <rect x="455.6" y="19.0" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="481.0" y="31.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">70 (S)</text>
 <circle cx="55" cy="85" r="21" fill="var(--bg-surface)" stroke="var(--ink-primary)" stroke-width="2"/>
@@ -1508,20 +1522,20 @@ COMMIT WORK;</code></pre>
 <svg viewBox="0 0 600 195" width="600" height="195" class="diagram-svg" role="img" aria-label="Sau thu hồi quyền đệ quy (CASCADE): F và H mất quyền vì 40 &lt; 50; G giữ quyền vì 60 &gt; 50">
 <title>Sau thu hồi quyền đệ quy (CASCADE): F và H mất quyền vì 40 &lt; 50; G giữ quyền vì 60 &gt; 50</title>
 <defs>
-<marker id="arr_91739_norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-edge)"/></marker>
-<marker id="arr_91739_add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/></marker>
-<marker id="arr_91739_rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/></marker>
+<marker id="arr_32838_norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-edge)"/></marker>
+<marker id="arr_32838_add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/></marker>
+<marker id="arr_32838_rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/></marker>
 </defs>
-<path d="M 76.7 77.2 L 150.5 50.8" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_91739_norm)"/>
+<path d="M 76.7 77.2 L 150.5 50.8" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_32838_norm)"/>
 <rect x="88.2" y="41.0" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="113.6" y="53.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">10 (S)</text>
-<path d="M 76.5 93.1 L 150.7 120.9" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_91739_norm)"/>
+<path d="M 76.5 93.1 L 150.7 120.9" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_32838_norm)"/>
 <rect x="88.2" y="112.0" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="113.6" y="124.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">20 (S)</text>
-<path d="M 196.6 122.2 L 275.5 93.8" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_91739_norm)"/>
+<path d="M 196.6 122.2 L 275.5 93.8" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_32838_norm)"/>
 <rect x="210.7" y="113.0" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="236.1" y="125.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">50 (S)</text>
-<path d="M 321.6 92.8 L 400.5 121.2" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_91739_norm)"/>
+<path d="M 321.6 92.8 L 400.5 121.2" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_32838_norm)"/>
 <rect x="335.7" y="112.0" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="361.1" y="124.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">60 (S)</text>
 <circle cx="55" cy="85" r="21" fill="var(--bg-surface)" stroke="var(--ink-primary)" stroke-width="2"/>
@@ -1546,29 +1560,29 @@ COMMIT WORK;</code></pre>
 <svg viewBox="0 0 600 215" width="600" height="215" class="diagram-svg" role="img" aria-label="Sau thu hồi quyền không đệ quy (NON-CASCADE): B thay thế C cấp cho F(40) và bổ sung cấp cho G(60)">
 <title>Sau thu hồi quyền không đệ quy (NON-CASCADE): B thay thế C cấp cho F(40) và bổ sung cấp cho G(60)</title>
 <defs>
-<marker id="arr_28195_norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-edge)"/></marker>
-<marker id="arr_28195_add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/></marker>
-<marker id="arr_28195_rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/></marker>
+<marker id="arr_98018_norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-edge)"/></marker>
+<marker id="arr_98018_add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/></marker>
+<marker id="arr_98018_rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/></marker>
 </defs>
-<path d="M 76.0 85.7 L 151.2 52.5" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_28195_norm)"/>
+<path d="M 76.0 85.7 L 151.2 52.5" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_98018_norm)"/>
 <rect x="88.2" y="46.1" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="113.6" y="58.1" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">10 (S)</text>
-<path d="M 76.2 103.8 L 151.0 135.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_28195_norm)"/>
+<path d="M 76.2 103.8 L 151.0 135.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_98018_norm)"/>
 <rect x="88.2" y="124.4" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="113.6" y="136.4" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">20 (S)</text>
-<path d="M 197.6 140.5 L 274.5 125.1" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_28195_norm)"/>
+<path d="M 197.6 140.5 L 274.5 125.1" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_98018_norm)"/>
 <rect x="210.6" y="137.8" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="236.0" y="149.8" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">50 (S)</text>
-<path d="M 198.0 42.0 L 399.0 42.0" fill="none" stroke="var(--accent-primary)" stroke-width="2.2" marker-end="url(#arr_28195_add)"/>
+<path d="M 198.0 42.0 L 399.0 42.0" fill="none" stroke="var(--accent-primary)" stroke-width="2.2" marker-end="url(#arr_98018_add)"/>
 <rect x="273.1" y="21.0" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="298.5" y="33.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--accent-primary)">40 (S)</text>
-<path d="M 197.1 48.3 Q 311.0 81.1 404.1 149.6" fill="none" stroke="var(--accent-primary)" stroke-width="2.2" marker-end="url(#arr_28195_add)"/>
+<path d="M 197.1 48.3 Q 311.0 81.1 404.1 149.6" fill="none" stroke="var(--accent-primary)" stroke-width="2.2" marker-end="url(#arr_98018_add)"/>
 <rect x="270.0" y="64.0" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="295.4" y="76.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--accent-primary)">60 (S)</text>
-<path d="M 321.6 127.8 L 400.5 156.2" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_28195_norm)"/>
+<path d="M 321.6 127.8 L 400.5 156.2" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_98018_norm)"/>
 <rect x="335.7" y="147.0" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="361.1" y="159.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">60 (S)</text>
-<path d="M 448.0 42.0 L 514.0 42.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_28195_norm)"/>
+<path d="M 448.0 42.0 L 514.0 42.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_98018_norm)"/>
 <rect x="455.6" y="21.0" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="481.0" y="33.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">70 (S)</text>
 <circle cx="55" cy="95" r="21" fill="var(--bg-surface)" stroke="var(--ink-primary)" stroke-width="2"/>
@@ -3870,33 +3884,33 @@ SELECT * FROM Users WHERE username = 'admin' OR '1'='1' --' AND password = '...'
 <svg viewBox="0 0 650 272" width="650" height="272" class="diagram-svg" role="img" aria-label="Bài tập 1 / 4 (Đề 943 &amp; Đề 1 AT15) - Sơ đồ gán quyền ban đầu">
 <title>Bài tập 1 / 4 (Đề 943 &amp; Đề 1 AT15) - Sơ đồ gán quyền ban đầu</title>
 <defs>
-<marker id="arr_323_norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-edge)"/></marker>
-<marker id="arr_323_add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/></marker>
-<marker id="arr_323_rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/></marker>
+<marker id="arr_19255_norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-edge)"/></marker>
+<marker id="arr_19255_add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/></marker>
+<marker id="arr_19255_rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/></marker>
 </defs>
-<path d="M 75.4 99.4 L 151.9 59.9" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_323_norm)"/>
+<path d="M 75.4 99.4 L 151.9 59.9" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_19255_norm)"/>
 <rect x="74.7" y="56.7" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="113.7" y="68.7" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">12 (S,I,D)</text>
-<path d="M 77.1 116.4 L 220.0 157.8" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_323_norm)"/>
+<path d="M 77.1 116.4 L 220.0 157.8" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_19255_norm)"/>
 <rect x="109.6" y="142.1" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="148.6" y="154.1" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">13 (S,I,U)</text>
-<path d="M 198.0 48.0 L 289.0 48.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_323_norm)"/>
+<path d="M 198.0 48.0 L 289.0 48.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_19255_norm)"/>
 <rect x="204.5" y="23.0" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="243.5" y="35.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">14 (S,I,D)</text>
-<path d="M 303.2 67.7 L 258.3 142.7" fill="none" stroke="var(--svg-muted)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_323_rev)"/>
+<path d="M 303.2 67.7 L 258.3 142.7" fill="none" stroke="var(--svg-muted)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_19255_rev)"/>
 <path d="M 272.8 97.2 L 288.8 113.2 M 288.8 97.2 L 272.8 113.2" stroke="var(--accent-primary)" stroke-width="2.4"/>
 <rect x="222.6" y="92.2" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="254.8" y="104.2" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--svg-muted)">20 (S,D)</text>
-<path d="M 267.2 159.0 L 394.9 124.7" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_323_norm)"/>
+<path d="M 267.2 159.0 L 394.9 124.7" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_19255_norm)"/>
 <rect x="298.9" y="118.9" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="331.1" y="130.9" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">25 (S,D)</text>
-<path d="M 267.6 169.2 L 529.4 217.3" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_323_norm)"/>
+<path d="M 267.6 169.2 L 529.4 217.3" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_19255_norm)"/>
 <rect x="373.1" y="197.2" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="398.5" y="209.2" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">17 (I)</text>
-<path d="M 443.0 118.0 L 529.0 118.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_323_norm)"/>
+<path d="M 443.0 118.0 L 529.0 118.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_19255_norm)"/>
 <rect x="453.8" y="93.0" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="486.0" y="105.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">30 (S,D)</text>
-<path d="M 555.0 141.0 L 555.0 196.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_323_norm)"/>
+<path d="M 555.0 141.0 L 555.0 196.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_19255_norm)"/>
 <rect x="558.0" y="159.5" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="597.0" y="171.5" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">33 (S,D) *</text>
 <circle cx="55" cy="110" r="21" fill="var(--bg-surface)" stroke="var(--ink-primary)" stroke-width="2"/>
@@ -3955,29 +3969,29 @@ SELECT * FROM Users WHERE username = 'admin' OR '1'='1' --' AND password = '...'
 <svg viewBox="0 0 650 272" width="650" height="272" class="diagram-svg" role="img" aria-label="Bài tập 1 / 4 - Sơ đồ sau khi E thu hồi đệ quy quyền S, D của C">
 <title>Bài tập 1 / 4 - Sơ đồ sau khi E thu hồi đệ quy quyền S, D của C</title>
 <defs>
-<marker id="arr_51337_norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-edge)"/></marker>
-<marker id="arr_51337_add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/></marker>
-<marker id="arr_51337_rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/></marker>
+<marker id="arr_48624_norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-edge)"/></marker>
+<marker id="arr_48624_add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/></marker>
+<marker id="arr_48624_rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/></marker>
 </defs>
-<path d="M 75.4 99.4 L 151.9 59.9" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_51337_norm)"/>
+<path d="M 75.4 99.4 L 151.9 59.9" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_48624_norm)"/>
 <rect x="74.7" y="56.7" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="113.7" y="68.7" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">12 (S,I,D)</text>
-<path d="M 77.1 116.4 L 220.0 157.8" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_51337_norm)"/>
+<path d="M 77.1 116.4 L 220.0 157.8" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_48624_norm)"/>
 <rect x="109.6" y="142.1" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="148.6" y="154.1" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">13 (S,I,U)</text>
-<path d="M 198.0 48.0 L 289.0 48.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_51337_norm)"/>
+<path d="M 198.0 48.0 L 289.0 48.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_48624_norm)"/>
 <rect x="204.5" y="23.0" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="243.5" y="35.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">14 (S,I,D)</text>
-<path d="M 267.2 159.0 L 394.9 124.7" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_51337_norm)"/>
+<path d="M 267.2 159.0 L 394.9 124.7" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_48624_norm)"/>
 <rect x="305.7" y="118.9" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="331.1" y="130.9" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">25 (S)</text>
-<path d="M 267.6 169.2 L 529.4 217.3" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_51337_norm)"/>
+<path d="M 267.6 169.2 L 529.4 217.3" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_48624_norm)"/>
 <rect x="373.1" y="197.2" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="398.5" y="209.2" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">17 (I)</text>
-<path d="M 443.0 118.0 L 529.0 118.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_51337_norm)"/>
+<path d="M 443.0 118.0 L 529.0 118.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_48624_norm)"/>
 <rect x="460.6" y="93.0" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="486.0" y="105.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">30 (S)</text>
-<path d="M 555.0 141.0 L 555.0 196.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_51337_norm)"/>
+<path d="M 555.0 141.0 L 555.0 196.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_48624_norm)"/>
 <rect x="560.8" y="159.5" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="593.0" y="171.5" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">33 (S) *</text>
 <circle cx="55" cy="110" r="21" fill="var(--bg-surface)" stroke="var(--ink-primary)" stroke-width="2"/>
@@ -4214,33 +4228,33 @@ WHERE (Phong = 'Marketing' AND Tuoi = 42 AND GioiTinh = 'M') OR (GioiTinh &lt;&g
 <svg viewBox="0 0 650 272" width="650" height="272" class="diagram-svg" role="img" aria-label="Bài tập 1 / 4 (Đề 943 &amp; Đề 1 AT15) - Sơ đồ gán quyền ban đầu">
 <title>Bài tập 1 / 4 (Đề 943 &amp; Đề 1 AT15) - Sơ đồ gán quyền ban đầu</title>
 <defs>
-<marker id="arr_323_norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-edge)"/></marker>
-<marker id="arr_323_add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/></marker>
-<marker id="arr_323_rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/></marker>
+<marker id="arr_19255_norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-edge)"/></marker>
+<marker id="arr_19255_add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/></marker>
+<marker id="arr_19255_rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/></marker>
 </defs>
-<path d="M 75.4 99.4 L 151.9 59.9" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_323_norm)"/>
+<path d="M 75.4 99.4 L 151.9 59.9" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_19255_norm)"/>
 <rect x="74.7" y="56.7" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="113.7" y="68.7" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">12 (S,I,D)</text>
-<path d="M 77.1 116.4 L 220.0 157.8" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_323_norm)"/>
+<path d="M 77.1 116.4 L 220.0 157.8" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_19255_norm)"/>
 <rect x="109.6" y="142.1" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="148.6" y="154.1" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">13 (S,I,U)</text>
-<path d="M 198.0 48.0 L 289.0 48.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_323_norm)"/>
+<path d="M 198.0 48.0 L 289.0 48.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_19255_norm)"/>
 <rect x="204.5" y="23.0" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="243.5" y="35.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">14 (S,I,D)</text>
-<path d="M 303.2 67.7 L 258.3 142.7" fill="none" stroke="var(--svg-muted)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_323_rev)"/>
+<path d="M 303.2 67.7 L 258.3 142.7" fill="none" stroke="var(--svg-muted)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_19255_rev)"/>
 <path d="M 272.8 97.2 L 288.8 113.2 M 288.8 97.2 L 272.8 113.2" stroke="var(--accent-primary)" stroke-width="2.4"/>
 <rect x="222.6" y="92.2" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="254.8" y="104.2" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--svg-muted)">20 (S,D)</text>
-<path d="M 267.2 159.0 L 394.9 124.7" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_323_norm)"/>
+<path d="M 267.2 159.0 L 394.9 124.7" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_19255_norm)"/>
 <rect x="298.9" y="118.9" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="331.1" y="130.9" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">25 (S,D)</text>
-<path d="M 267.6 169.2 L 529.4 217.3" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_323_norm)"/>
+<path d="M 267.6 169.2 L 529.4 217.3" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_19255_norm)"/>
 <rect x="373.1" y="197.2" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="398.5" y="209.2" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">17 (I)</text>
-<path d="M 443.0 118.0 L 529.0 118.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_323_norm)"/>
+<path d="M 443.0 118.0 L 529.0 118.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_19255_norm)"/>
 <rect x="453.8" y="93.0" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="486.0" y="105.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">30 (S,D)</text>
-<path d="M 555.0 141.0 L 555.0 196.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_323_norm)"/>
+<path d="M 555.0 141.0 L 555.0 196.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_19255_norm)"/>
 <rect x="558.0" y="159.5" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="597.0" y="171.5" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">33 (S,D) *</text>
 <circle cx="55" cy="110" r="21" fill="var(--bg-surface)" stroke="var(--ink-primary)" stroke-width="2"/>
@@ -4275,29 +4289,29 @@ WHERE (Phong = 'Marketing' AND Tuoi = 42 AND GioiTinh = 'M') OR (GioiTinh &lt;&g
 <svg viewBox="0 0 650 272" width="650" height="272" class="diagram-svg" role="img" aria-label="Bài tập 1 / 4 - Sơ đồ sau khi E thu hồi đệ quy quyền S, D của C">
 <title>Bài tập 1 / 4 - Sơ đồ sau khi E thu hồi đệ quy quyền S, D của C</title>
 <defs>
-<marker id="arr_51337_norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-edge)"/></marker>
-<marker id="arr_51337_add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/></marker>
-<marker id="arr_51337_rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/></marker>
+<marker id="arr_48624_norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-edge)"/></marker>
+<marker id="arr_48624_add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/></marker>
+<marker id="arr_48624_rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/></marker>
 </defs>
-<path d="M 75.4 99.4 L 151.9 59.9" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_51337_norm)"/>
+<path d="M 75.4 99.4 L 151.9 59.9" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_48624_norm)"/>
 <rect x="74.7" y="56.7" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="113.7" y="68.7" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">12 (S,I,D)</text>
-<path d="M 77.1 116.4 L 220.0 157.8" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_51337_norm)"/>
+<path d="M 77.1 116.4 L 220.0 157.8" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_48624_norm)"/>
 <rect x="109.6" y="142.1" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="148.6" y="154.1" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">13 (S,I,U)</text>
-<path d="M 198.0 48.0 L 289.0 48.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_51337_norm)"/>
+<path d="M 198.0 48.0 L 289.0 48.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_48624_norm)"/>
 <rect x="204.5" y="23.0" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="243.5" y="35.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">14 (S,I,D)</text>
-<path d="M 267.2 159.0 L 394.9 124.7" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_51337_norm)"/>
+<path d="M 267.2 159.0 L 394.9 124.7" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_48624_norm)"/>
 <rect x="305.7" y="118.9" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="331.1" y="130.9" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">25 (S)</text>
-<path d="M 267.6 169.2 L 529.4 217.3" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_51337_norm)"/>
+<path d="M 267.6 169.2 L 529.4 217.3" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_48624_norm)"/>
 <rect x="373.1" y="197.2" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="398.5" y="209.2" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">17 (I)</text>
-<path d="M 443.0 118.0 L 529.0 118.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_51337_norm)"/>
+<path d="M 443.0 118.0 L 529.0 118.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_48624_norm)"/>
 <rect x="460.6" y="93.0" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="486.0" y="105.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">30 (S)</text>
-<path d="M 555.0 141.0 L 555.0 196.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_51337_norm)"/>
+<path d="M 555.0 141.0 L 555.0 196.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_48624_norm)"/>
 <rect x="560.8" y="159.5" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="593.0" y="171.5" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">33 (S) *</text>
 <circle cx="55" cy="110" r="21" fill="var(--bg-surface)" stroke="var(--ink-primary)" stroke-width="2"/>
@@ -4505,30 +4519,30 @@ WHERE (Phong = N'Tổ chức' AND Tuoi = 33 AND GioiTinh = 'F') OR (Tuoi &gt;= 4
 <svg viewBox="0 0 650 305" width="650" height="305" class="diagram-svg" role="img" aria-label="Bài tập 6 (Đề 2 AT15) - Sơ đồ gán quyền ban đầu">
 <title>Bài tập 6 (Đề 2 AT15) - Sơ đồ gán quyền ban đầu</title>
 <defs>
-<marker id="arr_92620_norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-edge)"/></marker>
-<marker id="arr_92620_add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/></marker>
-<marker id="arr_92620_rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/></marker>
+<marker id="arr_25639_norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-edge)"/></marker>
+<marker id="arr_25639_add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/></marker>
+<marker id="arr_25639_rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/></marker>
 </defs>
-<path d="M 85.3 109.1 L 172.1 62.3" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_92620_norm)"/>
+<path d="M 85.3 109.1 L 172.1 62.3" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_25639_norm)"/>
 <rect x="89.7" y="62.7" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="128.7" y="74.7" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">10 (S,I,U)</text>
-<path d="M 218.0 50.0 L 304.0 50.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_92620_norm)"/>
+<path d="M 218.0 50.0 L 304.0 50.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_25639_norm)"/>
 <rect x="222.0" y="25.0" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="261.0" y="37.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">12 (S,I,U)</text>
-<path d="M 87.1 126.2 L 235.0 167.9" fill="none" stroke="var(--svg-muted)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_92620_rev)"/>
+<path d="M 87.1 126.2 L 235.0 167.9" fill="none" stroke="var(--svg-muted)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_25639_rev)"/>
 <path d="M 153.1 139.1 L 169.1 155.1 M 169.1 139.1 L 153.1 155.1" stroke="var(--accent-primary)" stroke-width="2.4"/>
 <rect x="122.1" y="154.1" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="161.1" y="166.1" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--svg-muted)">15 (S,U,D)</text>
-<path d="M 318.8 70.1 L 272.7 152.3" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_92620_norm)"/>
+<path d="M 318.8 70.1 L 272.7 152.3" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_25639_norm)"/>
 <rect x="294.7" y="98.2" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="333.7" y="110.2" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">18 (S,I,U)</text>
-<path d="M 283.0 175.0 L 409.0 175.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_92620_norm)"/>
+<path d="M 283.0 175.0 L 409.0 175.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_25639_norm)"/>
 <rect x="313.8" y="152.0" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="346.0" y="164.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">16 (S,D)</text>
-<path d="M 280.9 184.6 L 411.4 244.2" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_92620_norm)"/>
+<path d="M 280.9 184.6 L 411.4 244.2" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_25639_norm)"/>
 <rect x="313.9" y="219.4" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="346.1" y="231.4" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">20 (S,I)</text>
-<path d="M 458.0 175.0 L 559.0 175.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_92620_norm)"/>
+<path d="M 458.0 175.0 L 559.0 175.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_25639_norm)"/>
 <rect x="476.3" y="152.0" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="508.5" y="164.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">21 (S) *</text>
 <circle cx="65" cy="120" r="21" fill="var(--bg-surface)" stroke="var(--ink-primary)" stroke-width="2"/>
@@ -4581,29 +4595,29 @@ WHERE (Phong = N'Tổ chức' AND Tuoi = 33 AND GioiTinh = 'F') OR (Tuoi &gt;= 4
 <svg viewBox="0 0 670 310" width="670" height="310" class="diagram-svg" role="img" aria-label="Bài tập 6 - Sơ đồ sau khi B thu hồi không đệ quy S, U, D của C">
 <title>Bài tập 6 - Sơ đồ sau khi B thu hồi không đệ quy S, U, D của C</title>
 <defs>
-<marker id="arr_85099_norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-edge)"/></marker>
-<marker id="arr_85099_add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/></marker>
-<marker id="arr_85099_rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/></marker>
+<marker id="arr_99406_norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-edge)"/></marker>
+<marker id="arr_99406_add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/></marker>
+<marker id="arr_99406_rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/></marker>
 </defs>
-<path d="M 84.3 117.4 L 173.2 59.2" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_85099_norm)"/>
+<path d="M 84.3 117.4 L 173.2 59.2" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_99406_norm)"/>
 <rect x="89.7" y="65.3" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="128.7" y="77.3" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">10 (S,I,U)</text>
-<path d="M 218.0 45.0 L 309.0 45.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_85099_norm)"/>
+<path d="M 218.0 45.0 L 309.0 45.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_99406_norm)"/>
 <rect x="224.5" y="20.0" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="263.5" y="32.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">12 (S,I,U)</text>
-<path d="M 325.6 66.0 L 300.7 121.3" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_85099_norm)"/>
+<path d="M 325.6 66.0 L 300.7 121.3" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_99406_norm)"/>
 <rect x="306.1" y="82.6" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="345.1" y="94.6" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">18 (S,I,U)</text>
-<path d="M 87.0 136.8 Q 258.0 189.5 429.6 150.7" fill="none" stroke="var(--accent-primary)" stroke-width="2.2" marker-end="url(#arr_85099_add)"/>
+<path d="M 87.0 136.8 Q 258.0 189.5 429.6 150.7" fill="none" stroke="var(--accent-primary)" stroke-width="2.2" marker-end="url(#arr_99406_add)"/>
 <rect x="208.8" y="169.7" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="241.0" y="181.7" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--accent-primary)">16 (S,D)</text>
-<path d="M 84.9 141.6 Q 246.3 235.4 429.1 252.6" fill="none" stroke="var(--accent-primary)" stroke-width="2.2" marker-end="url(#arr_85099_add)"/>
+<path d="M 84.9 141.6 Q 246.3 235.4 429.1 252.6" fill="none" stroke="var(--accent-primary)" stroke-width="2.2" marker-end="url(#arr_99406_add)"/>
 <rect x="209.1" y="215.5" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="234.5" y="227.5" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--accent-primary)">20 (S)</text>
-<path d="M 309.1 157.8 L 433.4 240.6" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_85099_norm)"/>
+<path d="M 309.1 157.8 L 433.4 240.6" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_99406_norm)"/>
 <rect x="367.1" y="182.2" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="399.3" y="194.2" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">20 (S,I)</text>
-<path d="M 478.0 145.0 L 579.0 145.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_85099_norm)"/>
+<path d="M 478.0 145.0 L 579.0 145.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_99406_norm)"/>
 <rect x="496.3" y="122.0" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="528.5" y="134.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">21 (S) *</text>
 <circle cx="65" cy="130" r="21" fill="var(--bg-surface)" stroke="var(--ink-primary)" stroke-width="2"/>
@@ -4896,39 +4910,39 @@ CREATE TABLE Diem (
 <svg viewBox="0 0 705 310" width="705" height="310" class="diagram-svg" role="img" aria-label="Bài tập 8 (Đề 3) - Sơ đồ gán quyền ban đầu">
 <title>Bài tập 8 (Đề 3) - Sơ đồ gán quyền ban đầu</title>
 <defs>
-<marker id="arr_85513_norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-edge)"/></marker>
-<marker id="arr_85513_add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/></marker>
-<marker id="arr_85513_rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/></marker>
+<marker id="arr_23004_norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-edge)"/></marker>
+<marker id="arr_23004_add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/></marker>
+<marker id="arr_23004_rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/></marker>
 </defs>
-<path d="M 71.2 132.4 L 163.2 72.2" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_85513_norm)"/>
+<path d="M 71.2 132.4 L 163.2 72.2" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_23004_norm)"/>
 <rect x="78.2" y="77.3" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="117.2" y="89.3" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">10 (S,I,D)</text>
-<path d="M 71.2 157.6 L 163.2 217.8" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_85513_norm)"/>
+<path d="M 71.2 157.6 L 163.2 217.8" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_23004_norm)"/>
 <rect x="78.2" y="194.7" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="117.2" y="206.7" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">12 (S,D,U)</text>
-<path d="M 208.0 58.0 L 359.0 58.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_85513_norm)"/>
+<path d="M 208.0 58.0 L 359.0 58.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_23004_norm)"/>
 <rect x="244.5" y="33.0" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="283.5" y="45.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">11 (S,I,D)</text>
-<path d="M 203.7 71.4 L 313.8 149.9" fill="none" stroke="var(--svg-muted)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_85513_rev)"/>
+<path d="M 203.7 71.4 L 313.8 149.9" fill="none" stroke="var(--svg-muted)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_23004_rev)"/>
 <path d="M 250.8 102.6 L 266.8 118.6 M 266.8 102.6 L 250.8 118.6" stroke="var(--accent-primary)" stroke-width="2.4"/>
 <rect x="248.6" y="91.6" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="280.8" y="103.6" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--svg-muted)">15 (I,D)</text>
-<path d="M 408.0 58.0 L 534.0 58.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_85513_norm)"/>
+<path d="M 408.0 58.0 L 534.0 58.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_23004_norm)"/>
 <rect x="432.0" y="33.0" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="471.0" y="45.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">16 (S,I) *</text>
-<path d="M 206.0 222.6 L 311.3 175.6" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_85513_norm)"/>
+<path d="M 206.0 222.6 L 311.3 175.6" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_23004_norm)"/>
 <rect x="226.4" y="204.1" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="258.6" y="216.1" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">18 (S,U)</text>
-<path d="M 344.7 144.2 L 374.0 81.6" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_85513_norm)"/>
+<path d="M 344.7 144.2 L 374.0 81.6" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_23004_norm)"/>
 <rect x="359.2" y="101.9" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="391.4" y="113.9" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">19 (I,U)</text>
-<path d="M 358.0 165.0 L 519.0 165.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_85513_norm)"/>
+<path d="M 358.0 165.0 L 519.0 165.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_23004_norm)"/>
 <rect x="399.5" y="142.0" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="438.5" y="154.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">23 (S,I) *</text>
-<path d="M 354.7 176.8 L 462.7 241.6" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_85513_norm)"/>
+<path d="M 354.7 176.8 L 462.7 241.6" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_23004_norm)"/>
 <rect x="350.5" y="210.2" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="382.7" y="222.2" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">21 (U,D)</text>
-<path d="M 508.0 255.0 L 619.0 255.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_85513_norm)"/>
+<path d="M 508.0 255.0 L 619.0 255.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_23004_norm)"/>
 <rect x="538.1" y="232.0" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="563.5" y="244.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">25 (U)</text>
 <circle cx="52" cy="145" r="21" fill="var(--bg-surface)" stroke="var(--ink-primary)" stroke-width="2"/>
@@ -4974,45 +4988,45 @@ CREATE TABLE Diem (
 <svg viewBox="0 0 715 325" width="715" height="325" class="diagram-svg" role="img" aria-label="Bài tập 8 - Sau Bước 1: B thu hồi không đệ quy D, I của F">
 <title>Bài tập 8 - Sau Bước 1: B thu hồi không đệ quy D, I của F</title>
 <defs>
-<marker id="arr_22659_norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-edge)"/></marker>
-<marker id="arr_22659_add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/></marker>
-<marker id="arr_22659_rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/></marker>
+<marker id="arr_8382_norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-edge)"/></marker>
+<marker id="arr_8382_add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/></marker>
+<marker id="arr_8382_rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/></marker>
 </defs>
-<path d="M 70.4 141.2 L 164.2 70.6" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_22659_norm)"/>
+<path d="M 70.4 141.2 L 164.2 70.6" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_8382_norm)"/>
 <rect x="78.3" y="80.9" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="117.3" y="92.9" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">10 (S,I,D)</text>
-<path d="M 71.0 167.9 L 163.5 230.4" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_22659_norm)"/>
+<path d="M 71.0 167.9 L 163.5 230.4" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_8382_norm)"/>
 <rect x="78.3" y="206.2" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="117.3" y="218.2" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">12 (S,D,U)</text>
-<path d="M 207.5 50.3 Q 290.0 33.0 369.6 49.7" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_22659_norm)"/>
+<path d="M 207.5 50.3 Q 290.0 33.0 369.6 49.7" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_8382_norm)"/>
 <rect x="250.3" y="18.5" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="289.3" y="30.5" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">11 (S,I,D)</text>
-<path d="M 207.6 59.3 Q 290.0 75.0 369.5 59.9" fill="none" stroke="var(--accent-primary)" stroke-width="2.2" marker-end="url(#arr_22659_add)"/>
+<path d="M 207.6 59.3 Q 290.0 75.0 369.5 59.9" fill="none" stroke="var(--accent-primary)" stroke-width="2.2" marker-end="url(#arr_8382_add)"/>
 <rect x="263.9" y="70.3" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="289.3" y="82.3" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--accent-primary)">19 (I)</text>
-<path d="M 418.0 55.0 L 549.0 55.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_22659_norm)"/>
+<path d="M 418.0 55.0 L 549.0 55.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_8382_norm)"/>
 <rect x="444.5" y="30.0" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="483.5" y="42.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">16 (S,I) *</text>
-<path d="M 206.1 235.8 L 321.2 185.4" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_22659_norm)"/>
+<path d="M 206.1 235.8 L 321.2 185.4" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_8382_norm)"/>
 <rect x="231.4" y="215.6" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="263.6" y="227.6" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">18 (S,U)</text>
-<path d="M 353.8 153.8 L 385.0 79.0" fill="none" stroke="var(--svg-muted)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_22659_rev)"/>
+<path d="M 353.8 153.8 L 385.0 79.0" fill="none" stroke="var(--svg-muted)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_8382_rev)"/>
 <path d="M 361.4 108.4 L 377.4 124.4 M 377.4 108.4 L 361.4 124.4" stroke="var(--accent-primary)" stroke-width="2.4"/>
 <rect x="372.0" y="105.4" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="397.4" y="117.4" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--svg-muted)">19 (U)</text>
-<path d="M 207.4 60.2 Q 377.4 99.8 536.0 165.1" fill="none" stroke="var(--accent-primary)" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arr_22659_add)"/>
+<path d="M 207.4 60.2 Q 377.4 99.8 536.0 165.1" fill="none" stroke="var(--accent-primary)" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arr_8382_add)"/>
 <rect x="381.6" y="98.2" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="413.8" y="110.2" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--accent-primary)">23 (I) *</text>
-<path d="M 368.0 175.0 L 534.0 175.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_22659_norm)"/>
+<path d="M 368.0 175.0 L 534.0 175.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_8382_norm)"/>
 <rect x="418.8" y="179.0" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="451.0" y="191.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">23 (S) *</text>
-<path d="M 200.8 71.7 Q 317.2 195.4 471.0 259.9" fill="none" stroke="var(--accent-primary)" stroke-width="2.2" marker-end="url(#arr_22659_add)"/>
+<path d="M 200.8 71.7 Q 317.2 195.4 471.0 259.9" fill="none" stroke="var(--accent-primary)" stroke-width="2.2" marker-end="url(#arr_8382_add)"/>
 <rect x="289.5" y="188.7" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="314.9" y="200.7" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--accent-primary)">21 (D)</text>
-<path d="M 364.4 187.3 L 473.0 256.1" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_22659_norm)"/>
+<path d="M 364.4 187.3 L 473.0 256.1" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_8382_norm)"/>
 <rect x="419.3" y="204.7" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="444.7" y="216.7" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">21 (U)</text>
-<path d="M 518.0 270.0 L 629.0 270.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_22659_norm)"/>
+<path d="M 518.0 270.0 L 629.0 270.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_8382_norm)"/>
 <rect x="548.1" y="247.0" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="573.5" y="259.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">25 (U)</text>
 <circle cx="52" cy="155" r="21" fill="var(--bg-surface)" stroke="var(--ink-primary)" stroke-width="2"/>
@@ -5050,41 +5064,41 @@ CREATE TABLE Diem (
 <svg viewBox="0 0 715 325" width="715" height="325" class="diagram-svg" role="img" aria-label="Bài tập 8 - Sau Bước 2: F thu hồi không đệ quy U của D">
 <title>Bài tập 8 - Sau Bước 2: F thu hồi không đệ quy U của D</title>
 <defs>
-<marker id="arr_60812_norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-edge)"/></marker>
-<marker id="arr_60812_add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/></marker>
-<marker id="arr_60812_rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/></marker>
+<marker id="arr_22662_norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-edge)"/></marker>
+<marker id="arr_22662_add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/></marker>
+<marker id="arr_22662_rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/></marker>
 </defs>
-<path d="M 70.4 141.2 L 164.2 70.6" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_60812_norm)"/>
+<path d="M 70.4 141.2 L 164.2 70.6" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_22662_norm)"/>
 <rect x="78.3" y="80.9" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="117.3" y="92.9" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">10 (S,I,D)</text>
-<path d="M 71.0 167.9 L 163.5 230.4" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_60812_norm)"/>
+<path d="M 71.0 167.9 L 163.5 230.4" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_22662_norm)"/>
 <rect x="78.3" y="206.2" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="117.3" y="218.2" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">12 (S,D,U)</text>
-<path d="M 207.5 50.3 Q 290.0 33.0 369.6 49.7" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_60812_norm)"/>
+<path d="M 207.5 50.3 Q 290.0 33.0 369.6 49.7" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_22662_norm)"/>
 <rect x="250.3" y="18.5" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="289.3" y="30.5" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">11 (S,I,D)</text>
-<path d="M 207.6 59.3 Q 290.0 75.0 369.5 59.9" fill="none" stroke="var(--accent-primary)" stroke-width="2.2" marker-end="url(#arr_60812_add)"/>
+<path d="M 207.6 59.3 Q 290.0 75.0 369.5 59.9" fill="none" stroke="var(--accent-primary)" stroke-width="2.2" marker-end="url(#arr_22662_add)"/>
 <rect x="263.9" y="70.3" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="289.3" y="82.3" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--accent-primary)">19 (I)</text>
-<path d="M 418.0 55.0 L 549.0 55.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_60812_norm)"/>
+<path d="M 418.0 55.0 L 549.0 55.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_22662_norm)"/>
 <rect x="444.5" y="30.0" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="483.5" y="42.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">16 (S,I) *</text>
-<path d="M 206.1 235.8 L 321.2 185.4" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_60812_norm)"/>
+<path d="M 206.1 235.8 L 321.2 185.4" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_22662_norm)"/>
 <rect x="231.4" y="215.6" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="263.6" y="227.6" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">18 (S,U)</text>
-<path d="M 207.4 60.2 Q 377.4 99.8 536.0 165.1" fill="none" stroke="var(--accent-primary)" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arr_60812_add)"/>
+<path d="M 207.4 60.2 Q 377.4 99.8 536.0 165.1" fill="none" stroke="var(--accent-primary)" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arr_22662_add)"/>
 <rect x="381.6" y="98.2" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="413.8" y="110.2" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--accent-primary)">23 (I) *</text>
-<path d="M 368.0 175.0 L 534.0 175.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_60812_norm)"/>
+<path d="M 368.0 175.0 L 534.0 175.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_22662_norm)"/>
 <rect x="418.8" y="179.0" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="451.0" y="191.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">23 (S) *</text>
-<path d="M 200.8 71.7 Q 317.2 195.4 471.0 259.9" fill="none" stroke="var(--accent-primary)" stroke-width="2.2" marker-end="url(#arr_60812_add)"/>
+<path d="M 200.8 71.7 Q 317.2 195.4 471.0 259.9" fill="none" stroke="var(--accent-primary)" stroke-width="2.2" marker-end="url(#arr_22662_add)"/>
 <rect x="289.5" y="188.7" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="314.9" y="200.7" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--accent-primary)">21 (D)</text>
-<path d="M 364.4 187.3 L 473.0 256.1" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_60812_norm)"/>
+<path d="M 364.4 187.3 L 473.0 256.1" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_22662_norm)"/>
 <rect x="419.3" y="204.7" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="444.7" y="216.7" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">21 (U)</text>
-<path d="M 518.0 270.0 L 629.0 270.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_60812_norm)"/>
+<path d="M 518.0 270.0 L 629.0 270.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_22662_norm)"/>
 <rect x="548.1" y="247.0" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="573.5" y="259.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">25 (U)</text>
 <circle cx="52" cy="155" r="21" fill="var(--bg-surface)" stroke="var(--ink-primary)" stroke-width="2"/>
@@ -5288,39 +5302,39 @@ WHERE (Phong = N'Lập trình' AND ChucVu = N'Giám sát viên' AND GioiTinh = '
 <svg viewBox="0 0 715 320" width="715" height="320" class="diagram-svg" role="img" aria-label="Bài tập 10 (Đề 25-26 - Mã 831) - Sơ đồ gán quyền ban đầu">
 <title>Bài tập 10 (Đề 25-26 - Mã 831) - Sơ đồ gán quyền ban đầu</title>
 <defs>
-<marker id="arr_67377_norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-edge)"/></marker>
-<marker id="arr_67377_add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/></marker>
-<marker id="arr_67377_rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/></marker>
+<marker id="arr_71317_norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-edge)"/></marker>
+<marker id="arr_71317_add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/></marker>
+<marker id="arr_71317_rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/></marker>
 </defs>
-<path d="M 68.9 142.0 L 163.6 76.7" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_67377_norm)"/>
+<path d="M 68.9 142.0 L 163.6 76.7" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_71317_norm)"/>
 <rect x="77.3" y="84.4" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="116.3" y="96.4" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">11 (S,I,D)</text>
-<path d="M 68.8 168.2 L 163.7 235.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_67377_norm)"/>
+<path d="M 68.8 168.2 L 163.7 235.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_71317_norm)"/>
 <rect x="77.3" y="208.6" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="116.3" y="220.6" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">13 (S,I,U)</text>
-<path d="M 208.0 60.7 L 379.0 51.4" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_67377_norm)"/>
+<path d="M 208.0 60.7 L 379.0 51.4" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_71317_norm)"/>
 <rect x="261.3" y="31.1" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="293.5" y="43.1" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">16 (I,U)</text>
-<path d="M 428.0 50.0 L 569.0 50.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_67377_norm)"/>
+<path d="M 428.0 50.0 L 569.0 50.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_71317_norm)"/>
 <rect x="466.3" y="25.0" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="498.5" y="37.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">20 (I) *</text>
-<path d="M 203.8 75.3 L 323.8 160.0" fill="none" stroke="var(--svg-muted)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_67377_rev)"/>
+<path d="M 203.8 75.3 L 323.8 160.0" fill="none" stroke="var(--svg-muted)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_71317_rev)"/>
 <path d="M 255.8 109.6 L 271.8 125.6 M 271.8 109.6 L 255.8 125.6" stroke="var(--accent-primary)" stroke-width="2.4"/>
 <rect x="207.6" y="114.6" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="239.8" y="126.6" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--svg-muted)">25 (S,I)</text>
-<path d="M 205.8 240.2 L 321.5 186.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_67377_norm)"/>
+<path d="M 205.8 240.2 L 321.5 186.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_71317_norm)"/>
 <rect x="231.4" y="218.1" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="263.6" y="230.1" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">33 (S,U)</text>
-<path d="M 355.0 154.3 L 393.7 73.4" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_67377_norm)"/>
+<path d="M 355.0 154.3 L 393.7 73.4" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_71317_norm)"/>
 <rect x="366.2" y="102.9" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="398.4" y="114.9" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">41 (U) *</text>
-<path d="M 367.9 173.0 L 549.1 157.3" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_67377_norm)"/>
+<path d="M 367.9 173.0 L 549.1 157.3" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_71317_norm)"/>
 <rect x="419.5" y="142.1" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="458.5" y="154.1" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">30 (S,I) *</text>
-<path d="M 364.7 186.8 L 472.7 251.6" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_67377_norm)"/>
+<path d="M 364.7 186.8 L 472.7 251.6" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_71317_norm)"/>
 <rect x="362.5" y="222.2" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="394.7" y="234.2" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">36 (I,U)</text>
-<path d="M 518.0 265.0 L 629.0 265.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_67377_norm)"/>
+<path d="M 518.0 265.0 L 629.0 265.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_71317_norm)"/>
 <rect x="541.3" y="242.0" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="573.5" y="254.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">39 (I) *</text>
 <circle cx="50" cy="155" r="21" fill="var(--bg-surface)" stroke="var(--ink-primary)" stroke-width="2"/>
@@ -5377,38 +5391,38 @@ WHERE (Phong = N'Lập trình' AND ChucVu = N'Giám sát viên' AND GioiTinh = '
 <svg viewBox="0 0 715 325" width="715" height="325" class="diagram-svg" role="img" aria-label="Bài tập 10 (Đề 25-26 - Mã 831) - Sau khi N thu hồi không đệ quy S, I của F">
 <title>Bài tập 10 (Đề 25-26 - Mã 831) - Sau khi N thu hồi không đệ quy S, I của F</title>
 <defs>
-<marker id="arr_68558_norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-edge)"/></marker>
-<marker id="arr_68558_add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/></marker>
-<marker id="arr_68558_rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/></marker>
+<marker id="arr_97589_norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-edge)"/></marker>
+<marker id="arr_97589_add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/></marker>
+<marker id="arr_97589_rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/></marker>
 </defs>
-<path d="M 68.9 142.0 L 163.6 76.7" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_68558_norm)"/>
+<path d="M 68.9 142.0 L 163.6 76.7" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_97589_norm)"/>
 <rect x="77.3" y="84.4" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="116.3" y="96.4" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">11 (S,I,D)</text>
-<path d="M 68.8 168.2 L 163.7 235.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_68558_norm)"/>
+<path d="M 68.8 168.2 L 163.7 235.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_97589_norm)"/>
 <rect x="77.3" y="208.6" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="116.3" y="220.6" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">13 (S,I,U)</text>
-<path d="M 208.0 60.7 L 379.0 51.4" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_68558_norm)"/>
+<path d="M 208.0 60.7 L 379.0 51.4" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_97589_norm)"/>
 <rect x="261.3" y="31.1" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="293.5" y="43.1" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">16 (I,U)</text>
-<path d="M 428.0 50.0 L 569.0 50.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_68558_norm)"/>
+<path d="M 428.0 50.0 L 569.0 50.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_97589_norm)"/>
 <rect x="466.3" y="25.0" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="498.5" y="37.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">20 (I) *</text>
-<path d="M 205.8 240.2 L 321.5 186.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_68558_norm)"/>
+<path d="M 205.8 240.2 L 321.5 186.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_97589_norm)"/>
 <rect x="231.4" y="218.1" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="263.6" y="230.1" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">33 (S,U)</text>
-<path d="M 207.7 65.5 Q 383.7 92.9 550.3 147.0" fill="none" stroke="var(--accent-primary)" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arr_68558_add)"/>
+<path d="M 207.7 65.5 Q 383.7 92.9 550.3 147.0" fill="none" stroke="var(--accent-primary)" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arr_97589_add)"/>
 <rect x="383.3" y="88.8" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="422.3" y="100.8" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--accent-primary)">30 (S,I) *</text>
-<path d="M 200.8 78.7 Q 315.9 200.3 470.5 256.2" fill="none" stroke="var(--accent-primary)" stroke-width="2.2" marker-end="url(#arr_68558_add)"/>
+<path d="M 200.8 78.7 Q 315.9 200.3 470.5 256.2" fill="none" stroke="var(--accent-primary)" stroke-width="2.2" marker-end="url(#arr_97589_add)"/>
 <rect x="257.0" y="173.8" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="282.4" y="185.8" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--accent-primary)">36 (I)</text>
-<path d="M 355.0 154.3 L 393.7 73.4" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_68558_norm)"/>
+<path d="M 355.0 154.3 L 393.7 73.4" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_97589_norm)"/>
 <rect x="364.2" y="98.9" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="396.4" y="110.9" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">41 (U) *</text>
-<path d="M 364.7 186.8 L 472.7 251.6" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_68558_norm)"/>
+<path d="M 364.7 186.8 L 472.7 251.6" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_97589_norm)"/>
 <rect x="417.3" y="202.2" width="50.8" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="442.7" y="214.2" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">36 (U)</text>
-<path d="M 518.0 265.0 L 629.0 265.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_68558_norm)"/>
+<path d="M 518.0 265.0 L 629.0 265.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_97589_norm)"/>
 <rect x="541.3" y="242.0" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="573.5" y="254.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">39 (I) *</text>
 <circle cx="50" cy="155" r="21" fill="var(--bg-surface)" stroke="var(--ink-primary)" stroke-width="2"/>
@@ -6111,40 +6125,40 @@ COMMIT WORK;</code></pre>
 <svg viewBox="0 0 730 315" width="730" height="315" class="diagram-svg" role="img" aria-label="Đề AT11_MB (Đề 01) Câu 2b: Sơ đồ gán quyền ban đầu">
 <title>Đề AT11_MB (Đề 01) Câu 2b: Sơ đồ gán quyền ban đầu</title>
 <defs>
-<marker id="arr_57022_norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-edge)"/></marker>
-<marker id="arr_57022_add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/></marker>
-<marker id="arr_57022_rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/></marker>
+<marker id="arr_42045_norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-edge)"/></marker>
+<marker id="arr_42045_add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/></marker>
+<marker id="arr_42045_rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/></marker>
 </defs>
-<path d="M 68.9 131.9 L 153.7 72.9" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_57022_norm)"/>
+<path d="M 68.9 131.9 L 153.7 72.9" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_42045_norm)"/>
 <rect x="72.3" y="77.4" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="111.3" y="89.4" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">10 (S,I,U)</text>
-<path d="M 68.9 158.1 L 153.7 217.1" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_57022_norm)"/>
+<path d="M 68.9 158.1 L 153.7 217.1" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_42045_norm)"/>
 <rect x="72.3" y="194.6" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="111.3" y="206.6" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">12 (S,I,U)</text>
-<path d="M 198.0 58.0 L 319.0 58.0" fill="none" stroke="var(--svg-muted)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_57022_rev)"/>
+<path d="M 198.0 58.0 L 319.0 58.0" fill="none" stroke="var(--svg-muted)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_42045_rev)"/>
 <path d="M 250.5 50.0 L 266.5 66.0 M 266.5 50.0 L 250.5 66.0" stroke="var(--accent-primary)" stroke-width="2.4"/>
 <rect x="219.5" y="33.0" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="258.5" y="45.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--svg-muted)">16 (S,I,U)</text>
-<path d="M 193.2 72.1 L 324.5 174.1" fill="none" stroke="var(--svg-muted)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_57022_rev)"/>
+<path d="M 193.2 72.1 L 324.5 174.1" fill="none" stroke="var(--svg-muted)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_42045_rev)"/>
 <path d="M 250.8 115.1 L 266.8 131.1 M 266.8 115.1 L 250.8 131.1" stroke="var(--accent-primary)" stroke-width="2.4"/>
 <rect x="253.8" y="96.1" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="292.8" y="108.1" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--svg-muted)">25 (S,I,U)</text>
-<path d="M 368.0 58.0 L 494.0 58.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_57022_norm)"/>
+<path d="M 368.0 58.0 L 494.0 58.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_42045_norm)"/>
 <rect x="385.2" y="33.0" width="91.6" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="431.0" y="45.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">20 (S,I,U) *</text>
-<path d="M 197.3 226.5 L 319.8 196.2" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_57022_norm)"/>
+<path d="M 197.3 226.5 L 319.8 196.2" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_42045_norm)"/>
 <rect x="226.3" y="216.4" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="258.5" y="228.4" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">33 (S,U)</text>
-<path d="M 345.0 167.0 L 345.0 84.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_57022_norm)"/>
+<path d="M 345.0 167.0 L 345.0 84.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_42045_norm)"/>
 <rect x="350.0" y="118.5" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="389.0" y="130.5" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">48 (S,I,U)</text>
-<path d="M 367.6 185.5 L 494.5 160.1" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_57022_norm)"/>
+<path d="M 367.6 185.5 L 494.5 160.1" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_42045_norm)"/>
 <rect x="392.0" y="147.8" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="431.0" y="159.8" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">30 (S,I,U)</text>
-<path d="M 543.0 155.0 L 649.0 155.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_57022_norm)"/>
+<path d="M 543.0 155.0 L 649.0 155.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_42045_norm)"/>
 <rect x="557.0" y="130.0" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="596.0" y="142.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">35 (S,I) *</text>
-<path d="M 366.6 198.0 L 495.6 245.9" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_57022_norm)"/>
+<path d="M 366.6 198.0 L 495.6 245.9" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_42045_norm)"/>
 <rect x="392.1" y="229.0" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="431.1" y="241.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">37 (S,U) *</text>
 <circle cx="50" cy="145" r="21" fill="var(--bg-surface)" stroke="var(--ink-primary)" stroke-width="2"/>
@@ -6199,23 +6213,23 @@ COMMIT WORK;</code></pre>
 <svg viewBox="0 0 730 315" width="730" height="315" class="diagram-svg" role="img" aria-label="Đề AT11_MB (Đề 01) Câu 2c: Sau khi B thu hồi đệ quy (S, I, U) của D và F">
 <title>Đề AT11_MB (Đề 01) Câu 2c: Sau khi B thu hồi đệ quy (S, I, U) của D và F</title>
 <defs>
-<marker id="arr_31710_norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-edge)"/></marker>
-<marker id="arr_31710_add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/></marker>
-<marker id="arr_31710_rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/></marker>
+<marker id="arr_2427_norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-edge)"/></marker>
+<marker id="arr_2427_add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/></marker>
+<marker id="arr_2427_rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/></marker>
 </defs>
-<path d="M 68.9 131.9 L 153.7 72.9" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_31710_norm)"/>
+<path d="M 68.9 131.9 L 153.7 72.9" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_2427_norm)"/>
 <rect x="72.3" y="77.4" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="111.3" y="89.4" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">10 (S,I,U)</text>
-<path d="M 68.9 158.1 L 153.7 217.1" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_31710_norm)"/>
+<path d="M 68.9 158.1 L 153.7 217.1" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_2427_norm)"/>
 <rect x="72.3" y="194.6" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="111.3" y="206.6" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">12 (S,I,U)</text>
-<path d="M 197.3 226.5 L 319.8 196.2" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_31710_norm)"/>
+<path d="M 197.3 226.5 L 319.8 196.2" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_2427_norm)"/>
 <rect x="226.3" y="216.4" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="258.5" y="228.4" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">33 (S,U)</text>
-<path d="M 345.0 167.0 L 345.0 84.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_31710_norm)"/>
+<path d="M 345.0 167.0 L 345.0 84.0" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" marker-end="url(#arr_2427_norm)"/>
 <rect x="352.8" y="118.5" width="64.4" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="385.0" y="130.5" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">48 (S,U)</text>
-<path d="M 366.6 198.0 L 495.6 245.9" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_31710_norm)"/>
+<path d="M 366.6 198.0 L 495.6 245.9" fill="none" stroke="var(--svg-edge)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr_2427_norm)"/>
 <rect x="392.1" y="229.0" width="78.0" height="17" rx="3" fill="var(--bg-surface)" fill-opacity="0.92"/>
 <text x="431.1" y="241.0" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--ink-primary)">37 (S,U) *</text>
 <circle cx="50" cy="145" r="21" fill="var(--bg-surface)" stroke="var(--ink-primary)" stroke-width="2"/>
@@ -6618,6 +6632,15 @@ CREATE TABLE Duan (
         });
       });
 
+      function setActiveToc(id) {
+        document.querySelectorAll(".toc-link").forEach((a) => {
+          const active = a.dataset.tocId === id;
+          a.classList.toggle("is-active", active);
+          if (active) a.setAttribute("aria-current", "location");
+          else a.removeAttribute("aria-current");
+        });
+      }
+
       // Open target <details> when clicking internal links or TOC links
       document.querySelectorAll('a[href^="#"]').forEach((link) => {
         link.addEventListener("click", () => {
@@ -6631,6 +6654,7 @@ CREATE TABLE Duan (
             }
             const det = target.querySelector(".q-details");
             if (det) det.open = true;
+            setActiveToc(id);
           }
         });
       });
